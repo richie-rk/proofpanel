@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A local grammar checker. Your text never leaves the browser." />
+    <title>Proofpanel</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Painted before any script runs; main.ts swaps in LoadingScreen.svelte. -->
+      <div class="loading" role="status">
+        <p class="loading-message">Setting up your grammar engine</p>
+        <div class="loading-bar" role="progressbar" aria-label="Setting up your grammar engine"></div>
+      </div>
+    </div>
+    <noscript>Proofpanel needs JavaScript to run its grammar engine in your browser.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
