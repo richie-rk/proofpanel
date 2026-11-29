@@ -1,0 +1,13 @@
+// Proofpanel is static files only: a Worker with no script, serving dist/ as
+// assets. Cloudflare creates the DNS record for the custom domain on deploy.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "proofpanel",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [{ "pattern": "proofpanel.richykoshy.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

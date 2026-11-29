@@ -17,14 +17,23 @@ font swap cannot misalign the underlines.
 
 ## Deployment
 
-The site is static `dist/` on Cloudflare Pages (project `proofpanel`), served at
-`proofpanel.richykoshy.dev`. The richykoshy.dev zone is already on Cloudflare.
+The site is static `dist/` served by Cloudflare Workers static assets (a Worker
+named `proofpanel` with no script) at `proofpanel.richykoshy.dev`. Wrangler 4
+now routes new Pages projects to Workers, so we use Workers directly;
+`wrangler.jsonc` holds the assets directory and the custom domain, and Cloudflare
+creates the DNS record on deploy (the richykoshy.dev zone is already there).
+`public/_headers` sets long caching on the content-hashed `/assets/*` and a
+Content-Security-Policy that limits every fetch, script, worker and font to the
+app's own origin. That enforces the no-third-party-requests rule in the browser:
+the zone auto-injects Cloudflare Web Analytics, and the CSP blocks it.
 
 GitHub Actions (`.github/workflows/deploy.yml`) runs check, tests and build on
-every push and pull request, and deploys with `wrangler pages deploy` only from
-`main`. It needs the repository secrets `CLOUDFLARE_API_TOKEN` (Pages: Edit) and
-`CLOUDFLARE_ACCOUNT_ID`. We deploy from Actions rather than Cloudflare's Git
-integration so a failing test blocks the deploy.
+every push and pull request, and runs `wrangler deploy` only from `main`, so a
+failing test blocks the deploy. It needs the repository secrets
+`CLOUDFLARE_API_TOKEN` ("Edit Cloudflare Workers" template, scoped to the
+richykoshy.dev zone) and `CLOUDFLARE_ACCOUNT_ID`; until the token exists the
+deploy step is skipped. A manual `npx wrangler deploy` after `npm run build`
+does the same from a laptop.
 
-Pages caps a single file at 25 MiB; Harper's WASM is about 16 MB. Watch that
-limit when upgrading `harper.js`.
+Workers static assets cap a single file at 25 MiB; Harper's WASM is about 16 MB.
+Watch that limit when upgrading `harper.js`.

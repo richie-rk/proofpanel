@@ -9,6 +9,7 @@ A local two-panel grammar checker: Harper's WASM engine runs in a Web Worker, an
 - `npm run preview`: serve `dist/` locally
 - `npm test`: Vitest, once (pure unit tests in `src/lib/`, Harper engine tests in `tests/`)
 - `npm run check`: svelte-check plus TypeScript
+- `npx wrangler deploy`: publish `dist/` to proofpanel.richykoshy.dev (CI does this on every push to `main`)
 
 ## Hard rules
 
