@@ -4,6 +4,7 @@
 
 **A local two-panel grammar checker. Harper's WASM engine runs in a Web Worker, and no text ever leaves your browser.**
 
+![Licence](https://img.shields.io/badge/licence-MIT-yellow)
 ![Svelte](https://img.shields.io/badge/Svelte-5-orange)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue)
@@ -159,4 +160,4 @@ Three rules to keep in mind: only `src/lib/engine.ts` may import `harper.js`, `L
 
 ## Licence
 
-Not chosen yet.
+Released under the [MIT Licence](LICENSE). Copyright (c) 2026 richie-rk.
