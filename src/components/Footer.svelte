@@ -4,7 +4,10 @@
     Runs entirely in your browser, powered by
     <a href="https://writewithharper.com" target="_blank" rel="noreferrer">Harper</a>, a local grammar engine.
   </p>
-  <a href="https://github.com/richie-rk/proofpanel" target="_blank" rel="noreferrer">Source on GitHub</a>
+  <p class="links">
+    <a href="https://richykoshy.dev" target="_blank" rel="noreferrer">Built by Richy Koshy</a>
+    <a href="https://github.com/richie-rk/proofpanel" target="_blank" rel="noreferrer">Source on GitHub</a>
+  </p>
 </footer>
 
 <style>
@@ -24,6 +27,11 @@
     margin: 0;
   }
 
+  .links {
+    display: flex;
+    gap: 16px;
+  }
+
   a {
     color: inherit;
     text-decoration-color: var(--border);
@@ -31,7 +39,7 @@
   }
 
   a:hover {
-    color: var(--text);
+    color: var(--accent);
     text-decoration-color: currentColor;
   }
 </style>

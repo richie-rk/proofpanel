@@ -32,8 +32,12 @@
     color: var(--text);
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 4px 8px;
+    border-radius: 999px;
+    padding: 4px 12px;
     cursor: pointer;
+  }
+
+  select:hover {
+    border-color: var(--accent);
   }
 </style>

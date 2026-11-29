@@ -1,4 +1,6 @@
 import { mount } from 'svelte'
+// Self-hosted: Vite bundles the font files, so no request leaves the app's origin.
+import '@fontsource-variable/ibm-plex-sans/wght.css'
 import './app.css'
 import App from './App.svelte'
 

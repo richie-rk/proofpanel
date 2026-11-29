@@ -5,6 +5,7 @@
   import Editor from './components/Editor.svelte';
   import Footer from './components/Footer.svelte';
   import LoadingScreen from './components/LoadingScreen.svelte';
+  import ThemeToggle from './components/ThemeToggle.svelte';
   import { applyFixes, selectFixes } from './lib/correct';
   import { check, ready, setDialect } from './lib/engine';
   import { rebase } from './lib/spans';
@@ -98,7 +99,12 @@
 {#if phase === 'ready'}
   <div class="app">
     <header class="masthead">
-      <h1 class="brand">Proofpanel</h1>
+      <h1 class="brand">
+        <span class="mark" aria-hidden="true">P.</span>
+        Proofpanel
+      </h1>
+      <p class="tagline">Private grammar checking. Your text never leaves this browser.</p>
+      <ThemeToggle />
     </header>
 
     <main class="panels">
@@ -133,15 +139,39 @@
 
   .masthead {
     display: flex;
-    align-items: baseline;
-    gap: 12px;
+    align-items: center;
+    gap: 16px;
   }
 
   .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     margin: 0;
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.125rem;
+    font-weight: 600;
     letter-spacing: -0.01em;
+    color: var(--text-strong);
+  }
+
+  /* Echoes the portfolio's "R." monogram. */
+  .mark {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    background: var(--text-strong);
+    color: var(--bg);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .tagline {
+    flex: 1;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--muted);
   }
 
   .panels {
@@ -162,6 +192,14 @@
   /* Below 900px the panels stack, editor first, each a fixed share of the
      screen, and the page scrolls instead. */
   @media (width < 900px) {
+    .tagline {
+      display: none;
+    }
+
+    .masthead {
+      justify-content: space-between;
+    }
+
     .app {
       height: auto;
       min-height: 100vh;
