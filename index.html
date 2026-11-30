@@ -3,11 +3,43 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="A local grammar checker. Your text never leaves the browser." />
+    <meta name="description" content="Free, private grammar checker that runs entirely in your browser. Fix spelling, grammar and punctuation in American, British, Australian, Canadian or Indian English. No sign-up, nothing uploaded." />
+    <link rel="canonical" href="https://proofpanel.richykoshy.dev/" />
+    <meta name="author" content="Richy Koshy" />
+
+    <!-- Link previews (Slack, LinkedIn, X, iMessage). Absolute URLs: scrapers need them. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Proofpanel" />
+    <meta property="og:title" content="Proofpanel: private grammar checker in your browser" />
+    <meta property="og:description" content="Free, private grammar checker that runs entirely in your browser. Fix spelling, grammar and punctuation in American, British, Australian, Canadian or Indian English. No sign-up, nothing uploaded." />
+    <meta property="og:url" content="https://proofpanel.richykoshy.dev/" />
+    <meta property="og:image" content="https://proofpanel.richykoshy.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Proofpanel correcting 'Their going to the libary' to 'They're going to the library'." />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0e1c" media="(prefers-color-scheme: dark)" />
-    <title>Proofpanel</title>
+    <title>Proofpanel: Free Private Grammar Checker That Runs in Your Browser</title>
+    <!-- Structured data for search results. A data block, not script, so the CSP doesn't apply. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Proofpanel",
+        "url": "https://proofpanel.richykoshy.dev/",
+        "description": "A free grammar and spelling checker that runs entirely in your browser, so your text is never uploaded.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (modern web browser)",
+        "browserRequirements": "Requires JavaScript and WebAssembly",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "inLanguage": ["en-US", "en-GB", "en-AU", "en-CA", "en-IN"],
+        "author": { "@type": "Person", "name": "Richy Koshy", "url": "https://richykoshy.dev" }
+      }
+    </script>
     <!-- Applies a saved theme before first paint; ThemeToggle.svelte owns it after. -->
     <script>
       try {
