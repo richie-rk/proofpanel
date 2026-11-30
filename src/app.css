@@ -183,3 +183,113 @@ button {
   font-weight: 600;
   cursor: pointer;
 }
+
+/* FAQ and footer live in index.html as static markup (see the comment there),
+   so their styles are global. Width matches the app above. */
+.faq,
+.site-footer {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+.faq {
+  padding-block: 56px 40px;
+  scroll-margin-top: 16px;
+}
+
+.faq-title {
+  margin: 0 0 28px;
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--text-strong);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.faq-item {
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.faq-item h3 {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.faq-item p {
+  margin: 0;
+  max-width: 65ch;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.faq a,
+.site-footer a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+/* Sized by width, not padding, so its top border lines up with the cards. */
+.site-footer {
+  width: calc(100% - 48px);
+  max-width: 1392px;
+  padding-inline: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-block: 16px 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer-links {
+  display: flex;
+  gap: 16px;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration-color: var(--border);
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+@media (width < 900px) {
+  .faq {
+    padding-inline: 16px;
+  }
+
+  .site-footer {
+    width: calc(100% - 32px);
+  }
+
+  .faq {
+    padding-top: 40px;
+  }
+
+  .faq-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

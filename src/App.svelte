@@ -3,7 +3,6 @@
   import CorrectedPanel from './components/CorrectedPanel.svelte';
   import DialectPicker from './components/DialectPicker.svelte';
   import Editor from './components/Editor.svelte';
-  import Footer from './components/Footer.svelte';
   import LoadingScreen from './components/LoadingScreen.svelte';
   import ThemeToggle from './components/ThemeToggle.svelte';
   import { applyFixes, selectFixes } from './lib/correct';
@@ -104,6 +103,7 @@
         Proofpanel
       </h1>
       <p class="tagline">Private grammar checking. Your text never leaves this browser.</p>
+      <a class="faq-link" href="#faq">FAQ</a>
       <ThemeToggle />
     </header>
 
@@ -119,7 +119,6 @@
     </main>
 
     <p class="status" aria-live="polite">{status}</p>
-    <Footer />
   </div>
 {:else}
   <LoadingScreen failed={phase === 'error'} onretry={start} />
@@ -165,6 +164,17 @@
     color: var(--bg);
     font-size: 0.9375rem;
     font-weight: 700;
+  }
+
+  .faq-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .faq-link:hover {
+    color: var(--accent);
   }
 
   .tagline {
