@@ -198,8 +198,15 @@ button {
   scroll-margin-top: 16px;
 }
 
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px 48px;
+  align-items: start;
+}
+
 .faq-title {
-  margin: 0 0 28px;
+  margin: 0 0 8px;
   font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -207,32 +214,100 @@ button {
   color: var(--text-strong);
 }
 
-.faq-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+.faq-intro p {
+  margin: 0;
+  color: var(--muted);
 }
 
-.faq-item {
-  padding: 22px 24px;
+.faq-list {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
-.faq-item h3 {
-  margin: 0 0 8px;
+.faq-item + .faq-item {
+  border-top: 1px solid var(--border);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
   font-size: 1.0625rem;
   font-weight: 600;
   color: var(--text-strong);
+  cursor: pointer;
+  list-style: none;
+  transition: color 150ms var(--ease-out);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron drawn in CSS: points down when closed, up when open. */
+.faq-item summary::after {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 200ms var(--ease-out);
+}
+
+.faq-item[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.faq-item summary:hover {
+  color: var(--accent);
+}
+
+.faq-item summary:focus-visible {
+  outline-offset: -2px;
 }
 
 .faq-item p {
   margin: 0;
-  max-width: 65ch;
+  padding: 0 24px 20px;
+  max-width: 70ch;
   color: var(--muted);
   line-height: 1.65;
+}
+
+/* Smooth open and close where the browser supports animating to auto height
+   (Chromium today); elsewhere the answer simply appears. */
+@supports (interpolate-size: allow-keywords) {
+  .faq-list {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 250ms var(--ease-out),
+      content-visibility 250ms allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content,
+  .faq-item summary::after {
+    transition: none;
+  }
 }
 
 .faq a,
@@ -289,7 +364,15 @@ button {
     padding-top: 40px;
   }
 
-  .faq-grid {
+  .faq {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faq-item summary {
+    padding: 16px 18px;
+  }
+
+  .faq-item p {
+    padding: 0 18px 18px;
   }
 }
