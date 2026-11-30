@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import CorrectedPanel from './components/CorrectedPanel.svelte';
   import DialectPicker from './components/DialectPicker.svelte';
+  import Footer from './components/Footer.svelte';
   import Editor from './components/Editor.svelte';
   import LoadingScreen from './components/LoadingScreen.svelte';
   import ThemeToggle from './components/ThemeToggle.svelte';
@@ -103,7 +104,7 @@
         Proofpanel
       </h1>
       <p class="tagline">Private grammar checking. Your text never leaves this browser.</p>
-      <a class="faq-link" href="#faq">FAQ</a>
+      <a class="faq-link" href="/faq/">FAQ</a>
       <ThemeToggle />
     </header>
 
@@ -119,6 +120,7 @@
     </main>
 
     <p class="status" aria-live="polite">{status}</p>
+    <Footer />
   </div>
 {:else}
   <LoadingScreen failed={phase === 'error'} onretry={start} />

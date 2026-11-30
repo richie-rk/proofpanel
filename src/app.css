@@ -177,8 +177,78 @@ button {
   cursor: pointer;
 }
 
-/* FAQ and footer live in index.html as static markup (see the comment there),
-   so their styles are global. Width matches the app above. */
+/* The FAQ page (faq/index.html) is static markup, so its styles are global.
+   Widths match the checker's, so both pages share one frame. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.page main {
+  flex: 1;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: calc(100% - 48px);
+  max-width: 1392px;
+  margin: 0 auto;
+  padding-block: 18px;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-strong);
+  text-decoration: none;
+}
+
+/* Same monogram as the checker's header (App.svelte). */
+.site-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  background: var(--text-strong);
+  color: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-nav #theme-toggle {
+  display: contents;
+}
+
+.site-cta {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 150ms var(--ease-out);
+}
+
+.site-cta:hover {
+  background: var(--accent-hover);
+}
 .faq,
 .site-footer {
   max-width: 1440px;
@@ -187,8 +257,7 @@ button {
 }
 
 .faq {
-  padding-block: 56px 40px;
-  scroll-margin-top: 16px;
+  padding-block: 40px 56px;
 }
 
 .faq {
@@ -349,6 +418,7 @@ button {
     padding-inline: 16px;
   }
 
+  .site-header,
   .site-footer {
     width: calc(100% - 32px);
   }

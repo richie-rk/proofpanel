@@ -38,3 +38,7 @@ does the same from a laptop.
 
 Workers static assets cap a single file at 25 MiB; Harper's WASM is about 16 MB.
 Watch that limit when upgrading `harper.js`.
+
+The FAQ is a separate static page at `/faq/` (`faq/index.html`, a second Vite
+input). It never loads the engine, so it renders instantly and crawlers read it
+in full; `src/faq.ts` adds only the font, styles and theme toggle.

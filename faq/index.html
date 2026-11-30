@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Answers about Proofpanel: how the in-browser grammar checker keeps your text private, which kinds of English it supports, offline use, browsers and cost." />
+    <link rel="canonical" href="https://proofpanel.richykoshy.dev/faq/" />
+    <meta name="author" content="Richy Koshy" />
+
+    <!-- Link previews (Slack, LinkedIn, X, iMessage). Absolute URLs: scrapers need them. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Proofpanel" />
+    <meta property="og:title" content="FAQ: Proofpanel, the private grammar checker" />
+    <meta property="og:description" content="Answers about Proofpanel: how the in-browser grammar checker keeps your text private, which kinds of English it supports, offline use, browsers and cost." />
+    <meta property="og:url" content="https://proofpanel.richykoshy.dev/faq/" />
+    <meta property="og:image" content="https://proofpanel.richykoshy.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Proofpanel correcting 'Their going to the libary' to 'They're going to the library'." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0e1c" media="(prefers-color-scheme: dark)" />
+    <title>FAQ: Proofpanel, the Private Grammar Checker</title>
+    <!-- Applies a saved theme before first paint; ThemeToggle.svelte owns it after. -->
+    <script>
+      try {
+        var t = localStorage.getItem('proofpanel:theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    </head>
+  <body>
+    <!-- A plain static page: no grammar engine here, so it loads instantly and
+         crawlers read it in full. faq.ts only adds the font, styles and toggle. -->
+    <div class="page">
+      <header class="site-header">
+        <a class="site-brand" href="/"><span class="site-mark" aria-hidden="true">P.</span>Proofpanel</a>
+        <nav class="site-nav" aria-label="Site">
+          <a class="site-cta" href="/">Open the checker</a>
+          <span id="theme-toggle"></span>
+        </nav>
+      </header>
+      <main>
+      <section class="faq" id="faq" aria-labelledby="faq-title">
+        <div class="faq-intro">
+          <h1 class="faq-title" id="faq-title">FAQ</h1>
+          <p>Open any question to read the answer.</p>
+        </div>
+        <!-- <details> keeps answers in the HTML, so search engines still index
+             them, while readers open only what they want. -->
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is my text private?</summary>
+            <p>
+              Yes. The grammar engine runs inside your browser, so what you type is never uploaded, stored or
+              seen by anyone. There are no accounts, no cookies and no tracking. Proofpanel remembers only your
+              chosen dialect and theme, and only in this browser.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How does Proofpanel work?</summary>
+            <p>
+              It runs <a href="https://writewithharper.com" target="_blank" rel="noreferrer">Harper</a>, an
+              open-source grammar engine, compiled to WebAssembly in a background worker. It checks as you type:
+              the left panel underlines problems and the right panel shows the corrected text with every change
+              highlighted, ready to copy.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Which kinds of English does it support?</summary>
+            <p>
+              American, British, Australian, Canadian and Indian English. Pick one from the menu above your text
+              and Proofpanel follows its spelling, so <em>colour</em> is right in British English and
+              <em>color</em> in American.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>What does &ldquo;needs your judgement&rdquo; mean?</summary>
+            <p>
+              Proofpanel only corrects something on its own when there is one clear fix. Anything else stays
+              underlined in your text and unchanged in the corrected version. Move the cursor onto an underline to
+              see why it was flagged, then decide for yourself.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it work offline?</summary>
+            <p>
+              Once the page has loaded, checking needs no connection at all. You can go offline and keep writing;
+              nothing is sent while you type.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Is it free?</summary>
+            <p>
+              Yes: free to use, with no sign-up and no limits. Proofpanel is open source under the MIT licence,
+              and the code is on
+              <a href="https://github.com/richie-rk/proofpanel" target="_blank" rel="noreferrer">GitHub</a>.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Which browsers does it run in?</summary>
+            <p>
+              Current versions of Chrome, Edge, Firefox and Safari, on desktop and mobile. It needs JavaScript and
+              WebAssembly, which every modern browser supports.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I use it for confidential documents?</summary>
+            <p>
+              Yes. Because nothing leaves your device, it is safe for work emails, reports and private drafts.
+              Proofpanel checks plain text, so formatting such as bold or links is dropped when you paste.
+            </p>
+          </details>
+        </div>
+      </section>
+      </main>
+      <!-- New tabs, so following a link never discards what's in the editor. -->
+      <footer class="site-footer">
+        <p>
+          Runs entirely in your browser, powered by
+          <a href="https://writewithharper.com" target="_blank" rel="noreferrer">Harper</a>, a local grammar engine.
+        </p>
+        <p class="site-footer-links">
+          <a href="https://richykoshy.dev" target="_blank" rel="noreferrer">Built by Richy Koshy</a>
+          <a href="https://github.com/richie-rk/proofpanel" target="_blank" rel="noreferrer">Source on GitHub</a>
+        </p>
+      </footer>
+    </div>
+    <script type="module" src="/src/faq.ts"></script>
+  </body>
+</html>
