@@ -4,7 +4,8 @@ Date: 2026-11-30
 
 ## Theme
 
-Proofpanel takes its colour tokens, type (IBM Plex Sans) and pill-shaped controls
+Proofpanel takes its colour tokens (but not the background glows: the page
+background is flat, so dark stays dark), type (IBM Plex Sans) and pill-shaped controls
 from richykoshy.dev, so it reads as part of the same site. Tokens use CSS
 `light-dark()`: with no saved choice the page follows the system theme, and the
 header toggle pins `data-theme` on `<html>`, stored under `proofpanel:theme`.
