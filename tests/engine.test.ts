@@ -5,7 +5,7 @@
 import { LocalLinter, SuggestionKind } from 'harper.js';
 import { binaryInlined } from 'harper.js/binaryInlined';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { applyFixes, toText } from '../src/lib/correct';
+import { applyEdit, applyFixes, fixEdit, toText } from '../src/lib/correct';
 import { toIssue } from '../src/lib/engine';
 
 let linter: LocalLinter;
@@ -42,6 +42,24 @@ describe('engine against Harper', () => {
     expect(compared).toBeGreaterThanOrEqual(8);
   });
 
+  it("applies every suggestion, not just the first, as Harper's applySuggestion does", async () => {
+    // The inline card offers all of an issue's fixes, so each must match Harper.
+    const paragraph = 'I recieve teh mail. Their going too the libary. Could of been worse.';
+    let compared = 0;
+    for (const found of await lint(paragraph)) {
+      const suggestions = found.suggestions();
+      const expected: string[] = [];
+      for (const suggestion of suggestions) {
+        expected.push(await linter.applySuggestion(paragraph, found, suggestion));
+        suggestion.free();
+      }
+      const issue = toIssue(found);
+      expect(issue.fixes.map((fix) => applyEdit(paragraph, fixEdit(issue, fix)).text)).toEqual(expected);
+      compared += expected.length;
+    }
+    expect(compared).toBeGreaterThan(8);
+  });
+
   it('returns spans that slice out the problem text after emoji', async () => {
     const text = 'I 😀 love teh cat, 😀😀 and teh dog loves 👨‍👩‍👧 teh fish.';
     const found = await lint(text);
@@ -63,20 +81,32 @@ describe('engine against Harper', () => {
           {
             "category": "Miscellaneous",
             "end": 11,
-            "fix": {
-              "text": "a",
-              "type": "replace",
-            },
+            "fixes": [
+              {
+                "text": "a",
+                "type": "replace",
+              },
+            ],
             "message": "Incorrect indefinite article.",
             "start": 9,
           },
           {
             "category": "Spelling",
             "end": 25,
-            "fix": {
-              "text": "sentence",
-              "type": "replace",
-            },
+            "fixes": [
+              {
+                "text": "sentence",
+                "type": "replace",
+              },
+              {
+                "text": "stance",
+                "type": "replace",
+              },
+              {
+                "text": "seance",
+                "type": "replace",
+              },
+            ],
             "message": "Did you mean to spell \`sentance\` this way?",
             "start": 17,
           },

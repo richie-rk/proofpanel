@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { applyFixes, selectFixes, toText } from './correct';
+import { acceptAll, applyEdit, applyFixes, fixEdit, ignoreKey, revertEdit, selectFixes, toText } from './correct';
 import type { Fix, Issue } from './types';
 
 const issue = (start: number, end: number, fix: Fix | null): Issue => ({
   start,
   end,
-  fix,
+  fixes: fix ? [fix] : [],
   message: 'test',
   category: 'Test',
 });
@@ -121,7 +121,10 @@ describe('selectFixes', () => {
     const first = issue(1, 4, replace('X'));
     const overlapped = issue(3, 5, replace('Y'));
     const later = issue(6, 8, remove);
-    expect(selectFixes([later, overlapped, flagOnly, first])).toEqual([first, later]);
+    expect(selectFixes([later, overlapped, flagOnly, first])).toEqual([
+      { ...first, fix: replace('X') },
+      { ...later, fix: remove },
+    ]);
   });
 
   it('returns nothing when no issue has a fix', () => {
@@ -144,5 +147,90 @@ describe('toText', () => {
     for (const text of ['', 'plain', 'I 😀 love it.\nNew line.\n']) {
       expect(toText(applyFixes(text, [issue(0, 1, null)]))).toBe(text);
     }
+  });
+});
+
+describe('fixEdit and applyEdit', () => {
+  const text = 'This is an test.';
+
+  it('replaces the span and records what it replaced', () => {
+    const edit = fixEdit(issue(8, 10, null), replace('a'));
+    expect(edit).toEqual({ from: 8, to: 10, insert: 'a' });
+    expect(applyEdit(text, edit)).toEqual({
+      text: 'This is a test.',
+      change: { start: 8, end: 9, original: 'an' },
+    });
+  });
+
+  it('removes the span, leaving an empty change where it was', () => {
+    const result = applyEdit('the the cat', fixEdit(issue(3, 7, null), remove));
+    expect(result).toEqual({ text: 'the cat', change: { start: 3, end: 3, original: ' the' } });
+  });
+
+  it('inserts after the span without touching it', () => {
+    const result = applyEdit('Hello world', fixEdit(issue(0, 5, null), insertAfter(',')));
+    expect(result).toEqual({ text: 'Hello, world', change: { start: 5, end: 6, original: '' } });
+  });
+});
+
+describe('revertEdit', () => {
+  it('puts the original text back over the change', () => {
+    const { text, change } = applyEdit('This is an test.', { from: 8, to: 10, insert: 'a' });
+    const edit = revertEdit(change);
+    expect(edit).toEqual({ from: 8, to: 9, insert: 'an' });
+    expect(applyEdit(text, edit).text).toBe('This is an test.');
+  });
+
+  it('restores a removal', () => {
+    const { text, change } = applyEdit('the the cat', { from: 3, to: 7, insert: '' });
+    expect(applyEdit(text, revertEdit(change)).text).toBe('the the cat');
+  });
+});
+
+describe('acceptAll', () => {
+  it('returns null when nothing can be fixed', () => {
+    expect(acceptAll('Fine.', [])).toBeNull();
+    expect(acceptAll('Fine.', [issue(0, 4, null)])).toBeNull();
+  });
+
+  it('makes one edit covering every fix, with a change for each', () => {
+    const text = 'This are an test sentance.';
+    const result = acceptAll(text, [issue(5, 8, replace('is')), issue(9, 11, replace('a')), issue(17, 25, replace('sentence'))]);
+    expect(result).not.toBeNull();
+    const { edit, changes } = result!;
+    expect(edit).toEqual({ from: 5, to: 25, insert: 'is a test sentence' });
+    const after = applyEdit(text, edit).text;
+    expect(after).toBe('This is a test sentence.');
+    expect(changes.map((c) => [after.slice(c.start, c.end), c.original])).toEqual([
+      ['is', 'are'],
+      ['a', 'an'],
+      ['sentence', 'sentance'],
+    ]);
+  });
+
+  it('matches applyFixes, skipping overlaps the same way', () => {
+    const text = 'the the cat sat sat.';
+    const issues = [issue(3, 7, remove), issue(4, 11, replace('dog')), issue(15, 19, remove)];
+    const { edit } = acceptAll(text, issues)!;
+    expect(applyEdit(text, edit).text).toBe(toText(applyFixes(text, issues)));
+  });
+
+  it('places each change so reverting it restores that word alone', () => {
+    const text = 'teh cat and teh dog';
+    const { edit, changes } = acceptAll(text, [issue(0, 3, replace('the')), issue(12, 15, replace('the'))])!;
+    const after = applyEdit(text, edit).text;
+    expect(applyEdit(after, revertEdit(changes[1])).text).toBe('the cat and teh dog');
+  });
+});
+
+describe('ignoreKey', () => {
+  it('is the same for the same word and message anywhere in the text', () => {
+    const text = 'teh cat and teh dog';
+    expect(ignoreKey(text, issue(0, 3, null))).toBe(ignoreKey(text, issue(12, 15, null)));
+  });
+
+  it('differs for a different word', () => {
+    const text = 'teh cat and tha dog';
+    expect(ignoreKey(text, issue(0, 3, null))).not.toBe(ignoreKey(text, issue(12, 15, null)));
   });
 });

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { rebase } from './spans';
+import { layout, rebase } from './spans';
 import type { Issue } from './types';
 
 const issue = (start: number, end: number): Issue => ({
   start,
   end,
-  fix: null,
+  fixes: [],
   message: 'test',
   category: 'Test',
 });
@@ -106,5 +106,57 @@ describe('rebase', () => {
         expect(current.slice(kept.start, kept.end)).toBe(checked.slice(original.start, original.end));
       }
     }
+  });
+});
+
+describe('rebase with changes', () => {
+  it('moves any span-shaped value, not only issues', () => {
+    const change = { start: 4, end: 7, original: 'teh' };
+    expect(rebase([change], 'The the cat', 'Oh, The the cat')).toEqual([{ ...change, start: 8, end: 11 }]);
+  });
+
+  it('keeps an empty change before an edit further on', () => {
+    const change = { start: 3, end: 3, original: ' the' };
+    expect(rebase([change], 'the cat', 'the cats')).toEqual([change]);
+  });
+});
+
+describe('layout', () => {
+  const change = (start: number, end: number) => ({ start, end, original: 'x' });
+
+  it('returns the whole text as one plain piece when nothing is marked', () => {
+    expect(layout('Hello', [], [])).toEqual([{ text: 'Hello' }]);
+  });
+
+  it('wraps issues and changes in text order', () => {
+    const text = 'teh cat sat';
+    const pieces = layout(text, [issue(8, 11)], [change(0, 3)]);
+    expect(pieces.map((p) => [p.text, p.issue ? 'issue' : p.change ? 'change' : 'plain'])).toEqual([
+      ['teh', 'change'],
+      [' cat ', 'plain'],
+      ['sat', 'issue'],
+      ['', 'plain'],
+    ]);
+  });
+
+  it('keeps an empty change as an empty piece at its position', () => {
+    const pieces = layout('the cat', [], [change(3, 3)]);
+    expect(pieces).toEqual([{ text: 'the' }, { text: '', change: change(3, 3) }, { text: ' cat' }]);
+  });
+
+  it('clips a later overlapping span to start where the earlier one ends', () => {
+    const pieces = layout('abcdef', [issue(0, 4), issue(2, 6)], []);
+    expect(pieces.map((p) => p.text)).toEqual(['abcd', 'ef', '']);
+  });
+
+  it('drops a change that an issue already covers', () => {
+    const pieces = layout('abcdef', [issue(0, 4)], [change(1, 3)]);
+    expect(pieces.map((p) => p.text)).toEqual(['abcd', 'ef']);
+  });
+
+  it('always joins back to the original text', () => {
+    const text = 'the the cat sat sat';
+    const pieces = layout(text, [issue(3, 7), issue(15, 19)], [change(0, 3), change(8, 8)]);
+    expect(pieces.map((p) => p.text).join('')).toBe(text);
   });
 });

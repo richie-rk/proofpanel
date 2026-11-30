@@ -102,7 +102,7 @@ export function toIssue(lint: Lint): Issue {
       end: span.end,
       message: lint.message(),
       category: lint.lint_kind_pretty(),
-      fix: suggestions.length > 0 ? toFix(suggestions[0]) : null,
+      fixes: suggestions.map(toFix).filter((fix) => fix !== null),
     };
   } finally {
     // Every one of these pins WASM memory on the main thread until freed.

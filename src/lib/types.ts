@@ -11,7 +11,9 @@ export interface Issue {
   end: number; // UTF-16 index, exclusive
   message: string;
   category: string; // lint_kind_pretty()
-  fix: Fix | null; // first suggestion only; null when Harper offers none
+  // Every suggestion Harper offers, best first. Empty means flag-only. The
+  // side-by-side panel and Accept all use the first; the inline card offers all.
+  fixes: Fix[];
 }
 
 export interface CheckResult {

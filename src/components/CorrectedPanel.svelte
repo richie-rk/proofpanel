@@ -1,28 +1,15 @@
 <script lang="ts">
   import { toText, type Segment } from '../lib/correct';
+  import CopyButton from './CopyButton.svelte';
 
   let { segments, empty }: { segments: Segment[]; empty: boolean } = $props();
-
-  let label = $state('Copy');
-  let timer: ReturnType<typeof setTimeout> | undefined;
-
-  async function copy() {
-    clearTimeout(timer);
-    try {
-      // Plain text from the segments, so the highlights never reach the clipboard.
-      await navigator.clipboard.writeText(toText(segments));
-      label = 'Copied';
-    } catch {
-      label = 'Copy failed';
-    }
-    timer = setTimeout(() => (label = 'Copy'), 1500);
-  }
 </script>
 
 <section class="panel" aria-labelledby="corrected-title">
   <div class="panel-header">
     <h2 class="panel-title" id="corrected-title">Corrected</h2>
-    <button type="button" class="copy" onclick={copy} disabled={empty}>{label}</button>
+    <!-- Plain text from the segments, so the highlights never reach the clipboard. -->
+    <CopyButton text={() => toText(segments)} disabled={empty} />
   </div>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex: keyboard users need to scroll long output -->
   <div class="output" tabindex="0" aria-labelledby="corrected-title">
@@ -36,29 +23,6 @@
 </section>
 
 <style>
-  .copy {
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    padding: 4px 16px;
-    background: var(--accent);
-    color: var(--accent-text);
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .copy:hover:not(:disabled) {
-    border-color: var(--accent-hover);
-    background: var(--accent-hover);
-  }
-
-  .copy:disabled {
-    border-color: var(--border);
-    background: var(--surface);
-    color: var(--muted);
-    cursor: default;
-  }
-
   .output {
     flex: 1;
     min-height: 240px;
