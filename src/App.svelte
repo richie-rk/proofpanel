@@ -9,6 +9,7 @@
   import LoadingScreen from './components/LoadingScreen.svelte';
   import ModeRail, { type Mode } from './components/ModeRail.svelte';
   import ThemeToggle from './components/ThemeToggle.svelte';
+  import WordPanel from './components/WordPanel.svelte';
   import {
     acceptAll as planAcceptAll,
     applyEdit,
@@ -23,6 +24,7 @@
   import { check, ready, setDialect } from './lib/engine';
   import { rebase } from './lib/spans';
   import { DIALECTS, type CheckResult, type Dialect, type Fix, type Issue } from './lib/types';
+  import { prefetchWordWhenIdle } from './word/loader';
 
   type Phase = 'loading' | 'ready' | 'error';
 
@@ -36,9 +38,11 @@
   // it and the live text; nothing else is stored.
   let result = $state<CheckResult>({ text: '', issues: [] });
   let dialect = $state<Dialect>(saved(DIALECT_KEY, DIALECTS, 'American'));
-  let mode = $state<Mode>(saved(MODE_KEY, ['panel', 'inline'] as const, 'panel'));
+  let mode = $state<Mode>(saved(MODE_KEY, ['panel', 'inline', 'word'] as const, 'panel'));
   let switching = $state(false);
   let editor = $state<Editor>();
+  // Bumped once a dialect switch has landed, so an open Word document rechecks.
+  let dialectReady = $state(0);
 
   // Flags the user chose to ignore, by word and message, for this visit.
   const ignored = new SvelteSet<string>();
@@ -138,6 +142,7 @@
       await setDialect(dialect); // before setup, this only picks the dialect to build with
       await ready();
       phase = 'ready';
+      prefetchWordWhenIdle();
     } catch (error) {
       console.error('Proofpanel: the grammar engine failed to start', error);
       phase = 'error';
@@ -154,6 +159,7 @@
       console.error('Proofpanel: switching dialect failed', error);
     }
     scheduleCheck(0);
+    dialectReady++;
   }
 
   function changeMode(next: Mode) {
@@ -207,7 +213,7 @@
           </section>
           <CorrectedPanel {segments} empty={!text || segments.length === 0} />
         </main>
-      {:else}
+      {:else if mode === 'inline'}
         <main class="single">
           <section class="panel" aria-labelledby="your-text-title">
             <div class="panel-header">
@@ -235,9 +241,14 @@
           </section>
         </main>
       {/if}
+      <!-- Always mounted once the app is ready, so an open document survives
+           a trip to another mode. -->
+      <main class="word-mode" hidden={mode !== 'word'}>
+        <WordPanel recheck={dialectReady} {dialect} ondialect={changeDialect} />
+      </main>
     </div>
 
-    <p class="status" aria-live="polite">{status}</p>
+    <p class="status" aria-live="polite">{mode === 'word' ? '' : status}</p>
     <Footer />
   </div>
 {:else}
@@ -350,6 +361,15 @@
     border-color: var(--border);
     color: var(--muted);
     cursor: default;
+  }
+
+  .word-mode {
+    min-height: 0;
+    display: grid;
+  }
+
+  .word-mode[hidden] {
+    display: none;
   }
 
   .panels {
