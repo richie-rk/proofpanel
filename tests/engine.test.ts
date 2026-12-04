@@ -7,6 +7,7 @@ import { binaryInlined } from 'harper.js/binaryInlined';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { applyEdit, applyFixes, fixEdit, toText } from '../src/lib/correct';
 import { toIssue } from '../src/lib/engine';
+import { joinParagraphs, splitIssues } from '../src/lib/word';
 
 let linter: LocalLinter;
 
@@ -113,5 +114,17 @@ describe('engine against Harper', () => {
         ],
       }
     `);
+  });
+
+  // Word documents are checked as one text with a blank line between
+  // paragraphs. That only works if each paragraph gets the same issues as it
+  // would on its own, so nothing leaks across the joins.
+  it('finds the same issues in joined paragraphs as in each one alone', async () => {
+    const texts = ['teh report is ready', '', 'This are fine.', 'the the end', 'Could of been worse.', 'I recieve teh mail.'];
+    const alone = await Promise.all(texts.map(async (text) => (await lint(text)).map(toIssue)));
+    const { text, starts } = joinParagraphs(texts);
+    const joined = splitIssues((await lint(text)).map(toIssue), texts, starts);
+    expect(joined).toEqual(alone);
+    expect(alone.flat().length).toBeGreaterThanOrEqual(4);
   });
 });
