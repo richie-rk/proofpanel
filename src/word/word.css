@@ -1,0 +1,182 @@
+/* Proofpanel's theme poured into docx-editor's own variables, so its toolbar
+   and menus follow light and dark. The pages stay paper white, as they print.
+
+   Gotcha: docx-editor defines its own --accent, --border, --muted and --radius
+   on .docx-editor (as bare HSL triplets for its shadcn parts), so inside it
+   var(--accent) is no longer Proofpanel's colour. The tokens are captured one
+   level up, on .pp-word, as --pp-*, and only those are read inside. */
+.pp-word {
+  --pp-bg: var(--bg);
+  --pp-surface: var(--surface);
+  --pp-surface-2: var(--surface-2);
+  --pp-text: var(--text);
+  --pp-muted: var(--muted);
+  --pp-border: var(--border);
+  --pp-border-strong: var(--border-strong);
+  --pp-accent: var(--accent);
+  --pp-accent-hover: var(--accent-hover);
+  --pp-accent-text: var(--accent-text);
+  --pp-issue: var(--issue);
+  height: 100%;
+  min-height: 0;
+}
+
+/* `.pp-word .docx-editor` outranks the package's own `.docx-editor`. */
+.pp-word .docx-editor {
+  --doc-surface: var(--pp-surface);
+  --doc-bg: var(--pp-bg);
+  --doc-bg-subtle: var(--pp-surface-2);
+  --doc-bg-hover: var(--pp-surface-2);
+  --doc-surface-hover: var(--pp-surface-2);
+  --doc-bg-input: var(--pp-surface);
+  --doc-popover-bg: var(--pp-surface);
+  --doc-popover-fg: var(--pp-text);
+  --doc-text: var(--pp-text);
+  --doc-text-muted: var(--pp-muted);
+  --doc-text-subtle: var(--pp-muted);
+  --doc-border: var(--pp-border);
+  --doc-border-light: var(--pp-border);
+  --doc-border-dark: var(--pp-border-strong);
+  --doc-border-input: var(--pp-border-strong);
+  --doc-primary: var(--pp-accent);
+  --doc-primary-hover: var(--pp-accent-hover);
+  --doc-primary-light: color-mix(in srgb, var(--pp-accent) 14%, transparent);
+  --doc-on-primary: var(--pp-accent-text);
+  --doc-focus-ring: var(--pp-accent);
+  --doc-proofing-grammar-color: var(--pp-issue);
+  --doc-proofing-spelling-color: var(--pp-issue);
+  --doc-font-ui: inherit;
+  /* Its pressed buttons are filled with the text colour; their icon takes the surface. */
+  --doc-toggle-active-fg: var(--pp-surface);
+  /* The shadcn triplets, light. Same colours as app.css, as HSL. */
+  --background: 0 0% 100%;
+  --foreground: 229.4 43.6% 7.6%;
+  --card: 0 0% 100%;
+  --card-foreground: 229.4 43.6% 7.6%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 229.4 43.6% 7.6%;
+  --muted: 223.6 47.8% 95.5%;
+  --muted-foreground: 225.2 31.6% 37.8%;
+  --border: 228 40% 90.2%;
+  --input: 228 40% 90.2%;
+  --accent: 223.6 47.8% 95.5%;
+  --accent-foreground: 229.4 43.6% 7.6%;
+  --secondary: 223.6 47.8% 95.5%;
+  --secondary-foreground: 229.4 43.6% 7.6%;
+  --primary: 164.7 85.1% 26.3%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 164.7 85.1% 26.3%;
+  height: 100%;
+}
+
+/* Triplets can't use light-dark(), so dark is spelt out: the user's choice,
+   or the system's when they haven't made one (as in app.css). */
+:root[data-theme='dark'] .pp-word .docx-editor {
+  --background: 226.2 39.4% 12.9%;
+  --foreground: 162 17.2% 88.6%;
+  --card: 226.2 39.4% 12.9%;
+  --card-foreground: 162 17.2% 88.6%;
+  --popover: 226.2 39.4% 12.9%;
+  --popover-foreground: 162 17.2% 88.6%;
+  --muted: 227.3 39.8% 16.3%;
+  --muted-foreground: 165.7 14.9% 72.4%;
+  --border: 226.7 34% 20.8%;
+  --input: 226.7 34% 20.8%;
+  --accent: 227.3 39.8% 16.3%;
+  --accent-foreground: 162 17.2% 88.6%;
+  --secondary: 227.3 39.8% 16.3%;
+  --secondary-foreground: 162 17.2% 88.6%;
+  --primary: 161.5 57.6% 60.2%;
+  --primary-foreground: 161.2 80% 7.8%;
+  --ring: 161.5 57.6% 60.2%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .pp-word .docx-editor {
+    --background: 226.2 39.4% 12.9%;
+    --foreground: 162 17.2% 88.6%;
+    --card: 226.2 39.4% 12.9%;
+    --card-foreground: 162 17.2% 88.6%;
+    --popover: 226.2 39.4% 12.9%;
+    --popover-foreground: 162 17.2% 88.6%;
+    --muted: 227.3 39.8% 16.3%;
+    --muted-foreground: 165.7 14.9% 72.4%;
+    --border: 226.7 34% 20.8%;
+    --input: 226.7 34% 20.8%;
+    --accent: 227.3 39.8% 16.3%;
+    --accent-foreground: 162 17.2% 88.6%;
+    --secondary: 227.3 39.8% 16.3%;
+    --secondary-foreground: 162 17.2% 88.6%;
+    --primary: 161.5 57.6% 60.2%;
+    --primary-foreground: 161.2 80% 7.8%;
+    --ring: 161.5 57.6% 60.2%;
+  }
+}
+
+.pp-card {
+  position: fixed;
+  z-index: 1000;
+  padding: 12px 14px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-size: 0.9rem;
+}
+
+.pp-card-message {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.pp-card-message strong {
+  color: var(--text);
+}
+
+.pp-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pp-card-actions button {
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pp-suggestion {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.pp-suggestion:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.pp-alternative {
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.pp-alternative:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.pp-quiet {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+.pp-quiet:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}

@@ -9,6 +9,6 @@
 # starts its Web Worker. The sha256 is index.html's inline theme script: if you
 # edit that script, recompute it or the saved theme stops applying before paint.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-vtmgkokiNWP0xturc1VYPs83jx0QTGisWxVwfOgGk1Y='; worker-src 'self' blob: data:; connect-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-vtmgkokiNWP0xturc1VYPs83jx0QTGisWxVwfOgGk1Y='; worker-src 'self' blob: data:; connect-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
