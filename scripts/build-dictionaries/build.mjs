@@ -113,7 +113,7 @@ for (const pack of packs.values()) {
   const lists = new Map();
   for (const [name, unique] of hoisted) {
     const kept = pruner ? await pruner(unique) : unique;
-    console.log(`  ${pack.id}/${name}: ${unique.length} unique, ${kept.length} after Harper`);
+    console.log(`  ${pack.id}/${name}: ${unique.length} unique, ${kept.length} after Harper (${new Date().toISOString().slice(11, 19)})`);
     lists.set(name, kept);
   }
   const deduped = dedupeAcrossFiles(lists);

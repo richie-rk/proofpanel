@@ -4,7 +4,9 @@
 import { LocalLinter } from 'harper.js';
 import { binaryInlined } from 'harper.js/binaryInlined';
 
-const CHUNK_CHARS = 60_000;
+// Measured: ~8 KB chunks lint as fast per word as larger ones, and keep each
+// WASM call short.
+const CHUNK_CHARS = 8_000;
 
 // Returns the set of words Harper flags as Spelling in this dialect.
 async function flagged(linter, words) {
