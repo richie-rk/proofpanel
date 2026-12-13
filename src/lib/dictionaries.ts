@@ -102,3 +102,9 @@ export function parseWords(input: string): string[] {
 export function mergeWords(existing: readonly string[], added: readonly string[]): string[] {
   return [...new Set([...existing, ...added])].sort((a, b) => a.localeCompare(b));
 }
+
+// The .txt the Dictionaries dialog exports: one word per line, the same
+// format as the packs, so parseWords reads it straight back in.
+export function exportWords(words: readonly string[]): string {
+  return words.length === 0 ? '' : `${words.join('\n')}\n`;
+}

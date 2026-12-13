@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   accepts,
+  exportWords,
   filesFor,
   filterIssues,
   mergeWords,
@@ -135,5 +136,20 @@ describe('personal words', () => {
 
   it('merges into an existing list, sorted, without duplicates', () => {
     expect(mergeWords(['Mahi', 'Kavach'], ['Kavach', 'Ammachi'])).toEqual(['Ammachi', 'Kavach', 'Mahi']);
+  });
+
+  it('exports one word per line, ending with a newline', () => {
+    expect(exportWords(['Ammachi', 'Kavach'])).toBe('Ammachi\nKavach\n');
+    expect(exportWords([])).toBe('');
+  });
+
+  it('reads an export back unchanged, and merging it into the same list adds nothing', () => {
+    const words = mergeWords([], ['Kavach', 'FireSight', "O'Neill", 'kavach', 'Ravindran']);
+    expect(parseWords(exportWords(words))).toEqual(words);
+    expect(mergeWords(words, parseWords(exportWords(words)))).toEqual(words);
+  });
+
+  it('reads a list saved on Windows', () => {
+    expect(parseWords('Kavach\r\nMahi\r\n')).toEqual(['Kavach', 'Mahi']);
   });
 });

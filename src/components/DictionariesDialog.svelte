@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { parseWords } from '../lib/dictionaries';
+  import { exportWords, parseWords } from '../lib/dictionaries';
   import type { Dialect } from '../lib/types';
   import {
     addPersonal,
@@ -63,7 +63,7 @@
   }
 
   function exportFile() {
-    const blob = new Blob([`${personal.join('\n')}\n`], { type: 'text/plain' });
+    const blob = new Blob([exportWords(personal)], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;

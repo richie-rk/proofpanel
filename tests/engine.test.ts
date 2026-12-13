@@ -6,7 +6,7 @@ import { LocalLinter, SuggestionKind } from 'harper.js';
 import { binaryInlined } from 'harper.js/binaryInlined';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { applyEdit, applyFixes, fixEdit, toText } from '../src/lib/correct';
-import { filesFor, filterIssues, sortedWordList, SPELLING } from '../src/lib/dictionaries';
+import { filesFor, filterIssues, sortedWordList, SPELLING, type Lexicon } from '../src/lib/dictionaries';
 import { toIssue } from '../src/lib/engine';
 import type { Issue } from '../src/lib/types';
 import { joinParagraphs, splitIssues } from '../src/lib/word';
@@ -155,6 +155,31 @@ describe('dictionary packs against Harper', () => {
     // A name only counts capitalised, and the packs never touch a non-spelling issue.
     expect(kept).toContain('pune');
     expect(kept).toContain('Teh');
+  });
+
+  // The brief's fixture. Harper 2.10.0's own dictionary already knows
+  // Kubernetes, memoization, ibuprofen and Pune, so only CloudFormation and
+  // GAAP need a pack; tachyarrhythmia (in Medical's separate GPL file),
+  // pharmacokinetics and Kozhikode cover the other packs.
+  it('clears domain words and names with the packs on, and still flags a real typo', async () => {
+    const text =
+      'Our CloudFormation template runs on Kubernetes. Memoization helps, and so does ibuprofen. ' +
+      'GAAP rules apply in Pune and Kozhikode. Tachyarrhythmia changes the pharmacokinetics. This sentance has a typo.';
+    const issues = await issuesOf(text);
+    const flagged = (lexicon: Lexicon) =>
+      filterIssues(text, issues, lexicon)
+        .filter((i) => i.category === SPELLING)
+        .map((i) => text.slice(i.start, i.end));
+
+    const none: Lexicon = { domain: [], names: [], personal: new Set() };
+    expect(flagged(none)).toEqual(['CloudFormation', 'GAAP', 'Kozhikode', 'Tachyarrhythmia', 'pharmacokinetics', 'sentance']);
+
+    const all: Lexicon = {
+      domain: packFiles('coding', 'science', 'medical', 'legal-finance', 'gaming'),
+      names: packFiles('names-places'),
+      personal: new Set(),
+    };
+    expect(flagged(all)).toEqual(['sentance']);
   });
 
   it("never hides Harper's dialect advice, even with every pack on", async () => {
