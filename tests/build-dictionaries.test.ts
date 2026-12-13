@@ -1,6 +1,7 @@
 // The dictionary build's pure helpers (scripts/build-dictionaries/lib.mjs).
 import { describe, expect, it } from 'vitest';
 import {
+  decodeText,
   dedupeAcrossFiles,
   expandHunspell,
   fileName,
@@ -34,6 +35,24 @@ describe('parseCspellWords', () => {
   it('skips comments and forbidden words and strips case and compound markers', () => {
     const text = '# heading\nkubectl\n!teh\n~Kubernetes\n+suffix\nprefix+\nCloudFormation # inline\n\n';
     expect(parseCspellWords(text)).toEqual(['kubectl', 'Kubernetes', 'suffix', 'prefix', 'CloudFormation']);
+  });
+});
+
+describe('decodeText', () => {
+  const bytes = (...values: number[]) => Uint8Array.from(values);
+
+  it('reads UTF-16 little-endian with a byte-order mark, as Word custom dictionaries are saved', () => {
+    // BOM, then "ab\r\nBü"
+    expect(decodeText(bytes(0xff, 0xfe, 0x61, 0, 0x62, 0, 0x0d, 0, 0x0a, 0, 0x42, 0, 0xfc, 0))).toBe('ab\r\nBü');
+  });
+
+  it('reads UTF-16 big-endian with a byte-order mark', () => {
+    expect(decodeText(bytes(0xfe, 0xff, 0, 0x61, 0, 0x62))).toBe('ab');
+  });
+
+  it('reads UTF-8, dropping a byte-order mark if there is one', () => {
+    expect(decodeText(bytes(0xef, 0xbb, 0xbf, 0x42, 0xc3, 0xbc))).toBe('Bü');
+    expect(decodeText(bytes(0x42, 0xc3, 0xbc))).toBe('Bü');
   });
 });
 

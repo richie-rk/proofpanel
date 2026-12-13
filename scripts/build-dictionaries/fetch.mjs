@@ -43,6 +43,18 @@ export async function fetchSource(source, cacheDir) {
     const file = source.fetch.saveAs ?? source.fetch.url.split('/').pop();
     writeFileSync(join(dir, file), bytes);
     if (file.endsWith('.zip')) for (const [path, data] of Object.entries(unzipSync(bytes))) save(dir, path, data);
+  } else if (type === 'manual') {
+    // For a download behind a bot check (Sciencebase's Cloudflare page): a
+    // person downloads it in a browser and drops it in .cache/dictionaries/downloads/.
+    // Unlike a live URL, the hash is the pin, so a different file is refused.
+    // Messages name the path relative to the repo: they end up in dataset/README.md.
+    const path = join(cacheDir, 'downloads', source.fetch.file);
+    const shown = `.cache/dictionaries/downloads/${source.fetch.file}`;
+    if (!existsSync(path)) throw new Error(`download ${source.fetch.url} in a browser and save it as ${shown}`);
+    const bytes = readFileSync(path);
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    if (sha256 !== source.fetch.sha256) throw new Error(`${shown} has sha256 ${sha256}, expected ${source.fetch.sha256}`);
+    if (path.endsWith('.zip')) for (const [entry, data] of Object.entries(unzipSync(bytes))) save(dir, entry, data);
   } else {
     throw new Error(`Unknown fetch type "${type}"`);
   }

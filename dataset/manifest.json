@@ -125,6 +125,27 @@
       ]
     },
     {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "description": "Chemical compounds and chemistry terms.",
+      "match": "domain",
+      "words": 104609,
+      "files": [
+        {
+          "name": "main.txt",
+          "variant": null,
+          "words": 104609,
+          "bytes": 1790293,
+          "hash": "ad6c885d702e4a96",
+          "licence": "CC-BY-4.0",
+          "licenceClass": "permissive",
+          "sources": [
+            "chemistry-dictionary"
+          ]
+        }
+      ]
+    },
+    {
       "id": "legal-finance",
       "name": "Legal and finance",
       "description": "Legal, accounting, financial and cryptocurrency terms.",

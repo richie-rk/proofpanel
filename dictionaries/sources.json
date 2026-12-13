@@ -30,7 +30,8 @@
       "id": "chemistry",
       "name": "Chemistry",
       "description": "Chemical compounds and chemistry terms.",
-      "match": "domain"
+      "match": "domain",
+      "prune": false
     },
     {
       "id": "legal-finance",
@@ -659,20 +660,27 @@
     },
     {
       "id": "chemistry-dictionary",
-      "name": "Chemistry Dictionary for word processors, v3.0 (Adam Azman)",
+      "name": "Open Source Chemistry Dictionary for word processors, v3.0 (Adam Azman)",
       "pack": "chemistry",
-      "url": "https://www.sciencebase.com/science-blog/open-access-organic-dictionary.html",
+      "url": "https://web.archive.org/web/20240708160311/https://www.sciencebase.com/science-blog/open-access-organic-dictionary.html",
       "licence": {
-        "spdx": "CC (version to confirm from the download)",
+        "spdx": "CC-BY-3.0-US",
         "class": "permissive"
       },
-      "credit": "Adam M. Azman, with ChemSpider (Antony Williams); hosted by Sciencebase",
-      "disabled": "The Sciencebase download refused this build (HTTP 403), so the file and its Creative Commons licence text could not be read. To enable: download the v3.0 zip in a browser, read the licence inside, set the licence class (non-commercial is fine, no-derivatives must stay out), and point fetch at a local copy.",
+      "credit": "Adam M. Azman, with technical help from Brian J. Azman, developed with the assistance of ChemSpider and hosted by David Bradley (Sciencebase). Licensed under Creative Commons Attribution 3.0 United States (https://creativecommons.org/licenses/by/3.0/us/). Changed: split into single words, possessives dropped, and merged into the Chemistry pack.",
       "fetch": {
-        "type": "url",
-        "url": "https://www.sciencebase.com/science-blog/open-access-organic-dictionary.html"
+        "type": "manual",
+        "url": "https://www.sciencebase.com/chem-dic.zip",
+        "file": "chem-dic.zip",
+        "sha256": "00c295271ddd88575be4c91fa8660b9005aa5a02cc8db67d59b7b2f6b14917af"
       },
-      "files": []
+      "files": [
+        {
+          "path": "chemistry.dic",
+          "format": "word-list"
+        }
+      ],
+      "licenceFile": "install.txt"
     },
     {
       "id": "lexpredict-legal-dictionary",

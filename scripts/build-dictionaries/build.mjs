@@ -12,7 +12,7 @@ import { gunzipSync } from 'node:zlib';
 import { importTrie, iteratorTrieWords } from 'cspell-trie-lib';
 import { renderCredits, renderLicence, renderReadme } from './docs.mjs';
 import { fetchSource, readZipEntry } from './fetch.mjs';
-import { dedupeAcrossFiles, expandHunspell, hoistSharedVariants, parseVarcon, fileName, licenceRoute, parseAff, parseCspellWords, parseCsv, tokenize } from './lib.mjs';
+import { decodeText, dedupeAcrossFiles, expandHunspell, hoistSharedVariants, parseVarcon, fileName, licenceRoute, parseAff, parseCspellWords, parseCsv, tokenize } from './lib.mjs';
 import { createPruner } from './prune.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -38,6 +38,9 @@ function extract(file, dir, dirs) {
       if (!affDir) throw new Error(`affSource "${file.affSource}" must be fetched first`);
       return expandHunspell(readText(path), parseAff(readText(join(affDir, file.aff))), { skipFlags: 'M' });
     }
+    case 'word-list':
+      // One term per line, in whatever encoding the source saved it.
+      return decodeText(readFileSync(path)).split(/\r?\n/).flatMap(tokenize);
     case 'csv':
       return parseCsv(readText(path)).flatMap((row) => file.columns.flatMap((c) => tokenize(row[c] ?? '')));
     case 'census-top':
@@ -84,7 +87,7 @@ for (const source of config.sources) {
   } catch (error) {
     // The brief's rule: a source that can't be fetched is left out, never swapped.
     skipped.push({ source, reason: `Could not be fetched: ${error.message.split('\n')[0]}` });
-    console.warn(`! ${source.id}: fetch failed, left out`);
+    console.warn(`! ${source.id}: fetch failed, left out (${error.message.split('\n')[0]})`);
     continue;
   }
   dirs.set(source.id, dir);

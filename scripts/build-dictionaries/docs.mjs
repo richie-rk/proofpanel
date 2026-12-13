@@ -85,6 +85,20 @@ npm run build:dictionaries
 Sources are pinned to exact package versions and commits in
 \`dictionaries/sources.json\`. The build needs git and network access to npm,
 GitHub and geonames.org, and takes a few minutes, most of it the Harper pass.
+${manualDownloads(config)}`;
+}
+
+// Some hosts refuse automated downloads; say which files need fetching by hand.
+function manualDownloads(config) {
+  const manual = config.sources.filter((s) => !s.disabled && s.fetch.type === 'manual');
+  if (!manual.length) return '';
+  const lines = manual.map((s) => `- ${s.fetch.url}, saved as \`.cache/dictionaries/downloads/${s.fetch.file}\` (sha256 \`${s.fetch.sha256}\`)`);
+  return `
+These hosts block automated downloads, so download their files in a browser
+first. The build checks each file's hash and leaves the source out if it is
+missing.
+
+${lines.join('\n')}
 `;
 }
 

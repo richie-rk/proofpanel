@@ -22,6 +22,14 @@ export function tokenize(text) {
 
 // cspell's plain word lists: '#' comments, '!' marks a forbidden word, and
 // '~', '+', '*' are case and compound markers around an otherwise normal word.
+// Word saves custom dictionaries (the Chemistry Dictionary's chemistry.dic)
+// as UTF-16 with a byte-order mark; everything else here is UTF-8.
+export function decodeText(bytes) {
+  const encoding = bytes[0] === 0xff && bytes[1] === 0xfe ? 'utf-16le' : bytes[0] === 0xfe && bytes[1] === 0xff ? 'utf-16be' : 'utf-8';
+  // TextDecoder drops the byte-order mark itself.
+  return new TextDecoder(encoding).decode(bytes);
+}
+
 export function parseCspellWords(text) {
   const words = [];
   for (const line of text.split(/\r?\n/)) {

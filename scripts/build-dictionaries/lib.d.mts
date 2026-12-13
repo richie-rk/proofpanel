@@ -10,6 +10,7 @@ export interface AffixRule {
   entries: { strip: string; affix: string; condition: RegExp }[];
 }
 export function tokenize(text: string): string[];
+export function decodeText(bytes: Uint8Array): string;
 export function parseCspellWords(text: string): string[];
 export function parseCsv(text: string): Record<string, string>[];
 export function parseAff(text: string): Map<string, AffixRule>;

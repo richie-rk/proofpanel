@@ -48,14 +48,19 @@ several open sources.
 
 ## Consequences
 
-- Two sources are not in this first build, and nothing was substituted:
-  - BenchCommons names: it publishes its data only as GitHub release
-    assets, and no release existed yet on 2026-12-13. Its `legacy/` lists
-    are outside its data licence, so they were not used instead.
-  - The Chemistry Dictionary: Sciencebase answers automated downloads with
-    HTTP 403, so neither the words nor the exact Creative Commons licence
-    inside the zip could be read. The Chemistry pack is therefore absent.
-  `sources.json` says how to enable each.
+- BenchCommons names are not in the build, and nothing was substituted: it
+  publishes its data only as GitHub release assets, and no release existed
+  yet on 2026-12-13. Its `legacy/` lists are outside its data licence, so
+  they were not used instead. `sources.json` says how to enable it.
+- The Chemistry Dictionary's host, Sciencebase, puts a Cloudflare bot check in
+  front of every download, and its page has since gone (the link comes from
+  the Wayback Machine's copy). Richy downloaded `chem-dic.zip` in a browser.
+  Its `install.txt` licenses it under CC BY 3.0 US, which is permissive, so
+  its words merge into the Chemistry pack's CC BY 4.0 `main.txt` with credit
+  to Adam Azman. A `manual` fetch type reads the zip from
+  `.cache/dictionaries/downloads/` and refuses it unless its sha256 matches
+  the pin; without the file, the build leaves Chemistry out and says where to
+  save it. The words file is Word's UTF-16 custom-dictionary format.
 - cspell's `html`, `css`, `typescript`, `node`, `npm` and `python` lists were
   left out: they are mostly language keywords, API names and package names,
   which mask typos without helping prose.
@@ -64,11 +69,12 @@ several open sources.
   download size; see ADR 0014 for how it is loaded.
 - Harper builds suggestions for every word it flags, so the pruning pass runs
   at roughly 50 words a second on lists of mostly unknown words. The Science
-  (~820,000 words) and Medical (~95,000) packs would take hours, so they set
-  `"prune": false`: only their words that SCOWL's VarCon lists as dialect
-  spellings (about 30,000 known pairs) are checked. Both packs held "colour",
-  "analyse" and "anaemia" before this check. A dialect spelling VarCon doesn't
-  know could still slip through in those two packs.
+  (~820,000 words), Medical (~95,000) and Chemistry (~105,000) packs would
+  take hours, so they set `"prune": false`: only their words that SCOWL's
+  VarCon lists as dialect spellings (about 30,000 known pairs) are checked.
+  Science and Medical held "colour", "analyse" and "anaemia" before this
+  check. A dialect spelling VarCon doesn't know could still slip through in
+  these three packs.
 - Verdicts are cached in `.cache/dictionaries/harper-verdicts.json`, keyed by
   the harper.js version, so a rebuild only lints new words. A first build
   takes about ten minutes; `--no-prune` skips the pass entirely.

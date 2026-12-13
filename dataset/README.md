@@ -15,6 +15,7 @@ so any other project can too.
 | Names and places | People's names, companies, cities and countries. Only counted as correct when capitalised. | 38,224 | main.txt (38,224 words, CC-BY-4.0) | scowl-census-names, sigpwned-names, cspell-companies, geonames-cities, geonames-countries | CC-BY-4.0 |
 | Science | Scientific, mathematical and data-science terms. | 842,118 | main-us.txt (16,151 words, US spelling, CC-BY-4.0)<br>main-gb.txt (7,318 words, British spelling, CC-BY-4.0)<br>main.txt (818,649 words, CC-BY-4.0) | cspell-scientific-terms-us, cspell-scientific-terms-gb, cspell-data-science, acamedic | CC-BY-4.0 |
 | Medical | Medical terms and drug names. | 94,479 | gpl-3.0.txt (94,479 words, GPL-3.0) | hunspell-en-med-glut, cspell-medicalterms | GPL-3.0 |
+| Chemistry | Chemical compounds and chemistry terms. | 104,609 | main.txt (104,609 words, CC-BY-4.0) | chemistry-dictionary | CC-BY-4.0 |
 | Legal and finance | Legal, accounting, financial and cryptocurrency terms. | 18,740 | cc-by-sa-4.0.txt (18,129 words, CC-BY-SA-4.0)<br>main.txt (611 words, CC-BY-4.0) | lexpredict-legal-dictionary, cspell-cryptocurrencies | CC-BY-SA-4.0, CC-BY-4.0 |
 | Gaming | Gaming and game-development terms. | 173 | main.txt (173 words, CC-BY-4.0) | cspell-gaming-terms | CC-BY-4.0 |
 
@@ -23,7 +24,6 @@ Sources are listed in full, with links and credits, in [CREDITS.md](CREDITS.md).
 ### Not included yet
 
 - **Names Commons Dataset (BenchCommons)** (names-places): No release has been published yet (its GitHub releases list was empty on 2026-12-13), and the data is distributed only as release assets. The repository's legacy/ lists are not covered by its data licence, so they were not used instead. To enable: pin the first release tag, add a url fetch for given_names.csv, family_names.csv and ATTRIBUTION.txt, and copy ATTRIBUTION.txt into dataset/ beside the names pack.
-- **Chemistry Dictionary for word processors, v3.0 (Adam Azman)** (chemistry): The Sciencebase download refused this build (HTTP 403), so the file and its Creative Commons licence text could not be read. To enable: download the v3.0 zip in a browser, read the licence inside, set the licence class (non-commercial is fine, no-derivatives must stay out), and point fetch at a local copy.
 
 ## File format
 
@@ -81,3 +81,9 @@ npm run build:dictionaries
 Sources are pinned to exact package versions and commits in
 `dictionaries/sources.json`. The build needs git and network access to npm,
 GitHub and geonames.org, and takes a few minutes, most of it the Harper pass.
+
+These hosts block automated downloads, so download their files in a browser
+first. The build checks each file's hash and leaves the source out if it is
+missing.
+
+- https://www.sciencebase.com/chem-dic.zip, saved as `.cache/dictionaries/downloads/chem-dic.zip` (sha256 `00c295271ddd88575be4c91fa8660b9005aa5a02cc8db67d59b7b2f6b14917af`)

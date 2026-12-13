@@ -37,6 +37,10 @@ Thank you to everyone who made and maintains them.
 - **[Hunspell English medical dictionary (hunspell-en-med-glut)](https://github.com/Glutanimate/hunspell-en-med-glut)**. Aristotelis P. (Glutanimate), from OpenMedSpel by R. Robinson of e-MedTools and MTH-Med-Spel-Chek by Rajasekharan N. of MT-Herald. Licensed under GPL v3. Changed: affixes expanded (with SCOWL's en.aff, whose flags it uses) and words merged. Licence: GPL-3.0.
 - **[cspell Medical Terms dictionary](https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/medicalterms)**. Street Side Software and cspell-dicts contributors, based on Glutanimate's hunspell-en-med-glut. Licensed GPL-3.0-or-later. Licence: GPL-3.0.
 
+## Chemistry
+
+- **[Open Source Chemistry Dictionary for word processors, v3.0 (Adam Azman)](https://web.archive.org/web/20240708160311/https://www.sciencebase.com/science-blog/open-access-organic-dictionary.html)**. Adam M. Azman, with technical help from Brian J. Azman, developed with the assistance of ChemSpider and hosted by David Bradley (Sciencebase). Licensed under Creative Commons Attribution 3.0 United States (https://creativecommons.org/licenses/by/3.0/us/). Changed: split into single words, possessives dropped, and merged into the Chemistry pack. Licence: CC-BY-3.0-US.
+
 ## Legal and finance
 
 - **[LexPredict Legal Dictionary (legal, financial and accounting terms)](https://github.com/LexPredict/lexpredict-legal-dictionary)**. LexPredict, LLC, licensed under CC BY-SA 4.0. Changed: reduced to term, name and alias columns and split into single words. Licence: CC-BY-SA-4.0.
@@ -52,4 +56,3 @@ Harper grammar engine. GeoNames data is provided "as is" without warranty.
 ## Not included
 
 - Names Commons Dataset (BenchCommons): No release has been published yet (its GitHub releases list was empty on 2026-12-13), and the data is distributed only as release assets. The repository's legacy/ lists are not covered by its data licence, so they were not used instead. To enable: pin the first release tag, add a url fetch for given_names.csv, family_names.csv and ATTRIBUTION.txt, and copy ATTRIBUTION.txt into dataset/ beside the names pack.
-- Chemistry Dictionary for word processors, v3.0 (Adam Azman): The Sciencebase download refused this build (HTTP 403), so the file and its Creative Commons licence text could not be read. To enable: download the v3.0 zip in a browser, read the licence inside, set the licence class (non-commercial is fine, no-derivatives must stay out), and point fetch at a local copy.

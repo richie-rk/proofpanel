@@ -160,11 +160,12 @@ describe('dictionary packs against Harper', () => {
   // The brief's fixture. Harper 2.10.0's own dictionary already knows
   // Kubernetes, memoization, ibuprofen and Pune, so only CloudFormation and
   // GAAP need a pack; tachyarrhythmia (in Medical's separate GPL file),
-  // pharmacokinetics and Kozhikode cover the other packs.
+  // pharmacokinetics, perfluorononanoic and Kozhikode cover the other packs.
   it('clears domain words and names with the packs on, and still flags a real typo', async () => {
     const text =
       'Our CloudFormation template runs on Kubernetes. Memoization helps, and so does ibuprofen. ' +
-      'GAAP rules apply in Pune and Kozhikode. Tachyarrhythmia changes the pharmacokinetics. This sentance has a typo.';
+      'GAAP rules apply in Pune and Kozhikode. Tachyarrhythmia changes the pharmacokinetics of perfluorononanoic acid. ' +
+      'This sentance has a typo.';
     const issues = await issuesOf(text);
     const flagged = (lexicon: Lexicon) =>
       filterIssues(text, issues, lexicon)
@@ -172,10 +173,10 @@ describe('dictionary packs against Harper', () => {
         .map((i) => text.slice(i.start, i.end));
 
     const none: Lexicon = { domain: [], names: [], personal: new Set() };
-    expect(flagged(none)).toEqual(['CloudFormation', 'GAAP', 'Kozhikode', 'Tachyarrhythmia', 'pharmacokinetics', 'sentance']);
+    expect(flagged(none)).toEqual(['CloudFormation', 'GAAP', 'Kozhikode', 'Tachyarrhythmia', 'pharmacokinetics', 'perfluorononanoic', 'sentance']);
 
     const all: Lexicon = {
-      domain: packFiles('coding', 'science', 'medical', 'legal-finance', 'gaming'),
+      domain: packFiles('coding', 'science', 'medical', 'chemistry', 'legal-finance', 'gaming'),
       names: packFiles('names-places'),
       personal: new Set(),
     };
@@ -187,7 +188,7 @@ describe('dictionary packs against Harper', () => {
     const flaggedIn = (issues: Issue[]) => issues.filter((i) => i.category === SPELLING).map((i) => text.slice(i.start, i.end));
     const before = flaggedIn(await issuesOf(text));
     expect(before).toEqual(expect.arrayContaining(['colour', 'anaemia']));
-    const all = { domain: packFiles('coding', 'science', 'medical', 'legal-finance', 'gaming'), names: packFiles('names-places'), personal: new Set<string>() };
+    const all = { domain: packFiles('coding', 'science', 'medical', 'chemistry', 'legal-finance', 'gaming'), names: packFiles('names-places'), personal: new Set<string>() };
     expect(flaggedIn(filterIssues(text, await issuesOf(text), all))).toEqual(before);
   });
 });
