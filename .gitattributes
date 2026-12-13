@@ -1,0 +1,2 @@
+# The packs are binary-searched and content-hashed: keep them byte-identical everywhere.
+dataset/**/*.txt text eol=lf

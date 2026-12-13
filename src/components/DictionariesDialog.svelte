@@ -180,6 +180,8 @@
   .dictionaries {
     width: min(560px, calc(100vw - 32px));
     max-height: min(760px, calc(100dvh - 32px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0;
     border: 1px solid var(--border);
     border-radius: var(--radius);
