@@ -2,11 +2,15 @@
 // itself. LocalLinter is allowed here because these run in Node, never in the
 // app (ADR 0001). binaryInlined because harper.js can't load `binary` in Node
 // on Windows: it turns the file URL into C:\C:\... (ADR 0004).
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { LocalLinter, SuggestionKind } from 'harper.js';
 import { binaryInlined } from 'harper.js/binaryInlined';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { applyEdit, applyFixes, fixEdit, toText } from '../src/lib/correct';
+import { filesFor, filterIssues, sortedWordList, SPELLING } from '../src/lib/dictionaries';
 import { toIssue } from '../src/lib/engine';
+import type { Issue } from '../src/lib/types';
 import { joinParagraphs, splitIssues } from '../src/lib/word';
 
 let linter: LocalLinter;
@@ -128,3 +132,44 @@ describe('engine against Harper', () => {
     expect(alone.flat().length).toBeGreaterThanOrEqual(4);
   });
 });
+
+describe('dictionary packs against Harper', () => {
+  const issuesOf = async (text: string) => (await lint(text)).map(toIssue);
+
+  it('labels misspellings with the category the filter looks for', async () => {
+    const text = 'We deploy with kubectl every day.';
+    const issue = (await issuesOf(text)).find((i) => text.slice(i.start, i.end) === 'kubectl');
+    expect(issue?.category).toBe(SPELLING);
+  });
+
+  it('clears pack words and personal words but still flags a real typo', async () => {
+    const text = 'Our CloudFormation stack runs kubectl in a VPC under GAAP rules near pune. Teh cat is Kavach.';
+    const flagged = (issues: Issue[]) => issues.filter((i) => i.category === SPELLING).map((i) => text.slice(i.start, i.end));
+    const issues = await issuesOf(text);
+    const off = { domain: [], names: [], personal: new Set<string>() };
+    expect(flagged(filterIssues(text, issues, off))).toEqual(
+      expect.arrayContaining(['CloudFormation', 'kubectl', 'VPC', 'GAAP', 'pune', 'Kavach']),
+    );
+
+    const on = { domain: packFiles('coding', 'legal-finance'), names: packFiles('names-places'), personal: new Set(['Kavach']) };
+    const kept = filterIssues(text, issues, on).map((i) => text.slice(i.start, i.end));
+    for (const word of ['CloudFormation', 'kubectl', 'VPC', 'GAAP', 'Kavach']) expect(kept).not.toContain(word);
+    // A name only counts capitalised, and the packs never touch a non-spelling issue.
+    expect(kept).toContain('pune');
+    expect(kept).toContain('Teh');
+  });
+});
+
+// Every file of the given packs in dataset/, as the app would load them for American English.
+function packFiles(...ids: string[]) {
+  const manifest = JSON.parse(readFileSync(resolve(import.meta.dirname, '../dataset/manifest.json'), 'utf8')) as {
+    packs: { id: string; files: { name: string; variant: 'us' | 'gb' | null }[] }[];
+  };
+  return manifest.packs
+    .filter((pack) => ids.includes(pack.id))
+    .flatMap((pack) =>
+      filesFor(pack.files, 'American').map((file) =>
+        sortedWordList(readFileSync(resolve(import.meta.dirname, '../dataset', pack.id, file.name), 'utf8')),
+      ),
+    );
+}

@@ -46,6 +46,8 @@ The checking happens in a Web Worker, so typing never blocks while Harper works.
 - **Live underlines.** A wavy line means Harper has a fix. A dotted line means the issue needs your judgement. Put the cursor on an underline to see why it was flagged.
 - **One-pass corrected panel.** The right panel applies the first suggestion of every fixable issue in a single pass and highlights what changed. Flag-only issues stay as you wrote them.
 - **Plain-text copy.** Copy gives you the corrected text with no markup.
+- **Dictionary packs.** Coding, names and places, science, medical, legal and finance, and gaming terms stop being flagged as misspellings. All on by default; switch any off under **Dictionaries**. The lists are built from open word lists and published in [`dataset/`](dataset/) for other projects to reuse.
+- **Your own words.** Add names and terms ahead of time, or with **Add to dictionary** on a flagged word. They stay in this browser and can be exported.
 - **Dialect picker.** American, British, Australian, Canadian or Indian English. The choice is remembered in this browser.
 - **Private by design.** After the page loads there are no network requests, and none go to any server but the one serving the app.
 - **Cached engine.** The 16 MB WASM engine (about 8 MB compressed) is a separate file next to the app, so the browser caches it.

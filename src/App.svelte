@@ -3,6 +3,7 @@
   import { SvelteSet } from 'svelte/reactivity';
   import CopyButton from './components/CopyButton.svelte';
   import CorrectedPanel from './components/CorrectedPanel.svelte';
+  import DictionariesDialog from './components/DictionariesDialog.svelte';
   import DialectPicker from './components/DialectPicker.svelte';
   import Editor from './components/Editor.svelte';
   import Footer from './components/Footer.svelte';
@@ -21,9 +22,11 @@
     type Change,
     type Edit,
   } from './lib/correct';
+  import { filterIssues } from './lib/dictionaries';
   import { check, ready, setDialect } from './lib/engine';
   import { rebase } from './lib/spans';
   import { DIALECTS, type CheckResult, type Dialect, type Fix, type Issue } from './lib/types';
+  import { addPersonal, lexicon, loadWhenIdle, setDictionaryDialect, subscribe } from './lib/wordlists';
   import { prefetchWordWhenIdle } from './word/loader';
 
   type Phase = 'loading' | 'ready' | 'error';
@@ -51,7 +54,17 @@
   let changes = $state<Change[]>([]);
   let changesText = '';
 
-  const shown = (issues: Issue[], against: string) => issues.filter((i) => !ignored.has(ignoreKey(against, i)));
+  // Bumped whenever a pack loads, a pack is switched, or a personal word
+  // changes, so the issues below re-filter without asking Harper again.
+  let dictionaryVersion = $state(0);
+  const words = $derived.by(() => {
+    void dictionaryVersion;
+    return lexicon();
+  });
+  let dictionariesOpen = $state(false);
+
+  const shown = (issues: Issue[], against: string) =>
+    filterIssues(against, issues, words).filter((i) => !ignored.has(ignoreKey(against, i)));
 
   // Issues refer to result.text; rebase moves them onto what's being typed.
   const issues = $derived(shown(rebase(result.issues, result.text, text), text));
@@ -128,6 +141,10 @@
     ignored.add(ignoreKey(text, issue));
   }
 
+  function addToDictionary(issue: Issue) {
+    addPersonal([text.slice(issue.start, issue.end)]);
+  }
+
   function revert(change: Change) {
     edit(revertEdit(change), []);
   }
@@ -142,6 +159,7 @@
       await setDialect(dialect); // before setup, this only picks the dialect to build with
       await ready();
       phase = 'ready';
+      loadWhenIdle(dialect);
       prefetchWordWhenIdle();
     } catch (error) {
       console.error('Proofpanel: the grammar engine failed to start', error);
@@ -153,6 +171,7 @@
     dialect = next;
     switching = true;
     remember(DIALECT_KEY, next);
+    setDictionaryDialect(next);
     try {
       await setDialect(next);
     } catch (error) {
@@ -184,7 +203,11 @@
     }
   }
 
-  onMount(start);
+  onMount(() => {
+    const stop = subscribe(() => dictionaryVersion++);
+    void start();
+    return stop;
+  });
 </script>
 
 {#if phase === 'ready'}
@@ -195,7 +218,8 @@
         Proofpanel
       </h1>
       <p class="tagline">Private grammar checking. Your text never leaves this browser.</p>
-      <a class="faq-link" href="/faq/">FAQ</a>
+      <button type="button" class="masthead-link" onclick={() => (dictionariesOpen = true)}>Dictionaries</button>
+      <a class="masthead-link" href="/faq/">FAQ</a>
       <ThemeToggle />
     </header>
 
@@ -235,6 +259,7 @@
               labelledby="your-text-title"
               onfix={acceptFix}
               onignore={ignore}
+              onadd={addToDictionary}
               onrevert={revert}
               onkeep={keep}
             />
@@ -250,6 +275,7 @@
 
     <p class="status" aria-live="polite">{mode === 'word' ? '' : status}</p>
     <Footer />
+    <DictionariesDialog bind:open={dictionariesOpen} {dialect} version={dictionaryVersion} />
   </div>
 {:else}
   <LoadingScreen failed={phase === 'error'} onretry={start} />
@@ -297,14 +323,19 @@
     font-weight: 700;
   }
 
-  .faq-link {
+  .masthead-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--muted);
     text-decoration: none;
+    cursor: pointer;
   }
 
-  .faq-link:hover {
+  .masthead-link:hover {
     color: var(--accent);
   }
 

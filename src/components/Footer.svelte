@@ -7,6 +7,9 @@
   <p class="links">
     <a href="https://richykoshy.dev" target="_blank" rel="noreferrer">Built by Richy Koshy</a>
     <a href="https://github.com/richie-rk/proofpanel" target="_blank" rel="noreferrer">Source on GitHub</a>
+    <a href="https://github.com/richie-rk/proofpanel/blob/main/dataset/CREDITS.md" target="_blank" rel="noreferrer"
+      >Dictionary credits</a
+    >
   </p>
 </footer>
 

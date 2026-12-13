@@ -1,5 +1,6 @@
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import { DocxEditor, useOpenFailure, type DocxEditorRef, type Editor, type HighlightHit } from '@docx-editor.dev/react';
+import { SPELLING } from '../lib/dictionaries';
 import type { Fix, Issue } from '../lib/types';
 import { Proofreader, SET, type IssueRange } from './proofreader';
 
@@ -104,6 +105,10 @@ export function WordEditor({ bytes, name, onCount, onOpen, onSave, onFailure, on
             proofreader.ignore(card.hit.range);
             setCard(null);
           }}
+          onAdd={() => {
+            proofreader.addToDictionary(card.hit.range);
+            setCard(null);
+          }}
         />
       )}
     </div>
@@ -127,7 +132,17 @@ function label(fix: Fix, issue: Issue, word: string): string {
   return `Add “${fix.text}”`;
 }
 
-function SuggestionCard({ card, onFix, onIgnore }: { card: Card; onFix: (fix: Fix) => void; onIgnore: () => void }) {
+function SuggestionCard({
+  card,
+  onFix,
+  onIgnore,
+  onAdd,
+}: {
+  card: Card;
+  onFix: (fix: Fix) => void;
+  onIgnore: () => void;
+  onAdd: () => void;
+}) {
   const { issue, paragraph } = card.hit.range;
   const word = paragraph.acceptedText.slice(issue.start, issue.end);
   // Harper can offer suggestions that differ only in whitespace; show each once.
@@ -154,6 +169,11 @@ function SuggestionCard({ card, onFix, onIgnore }: { card: Card; onFix: (fix: Fi
             {label}
           </button>
         ))}
+        {issue.category === SPELLING && (
+          <button type="button" className="pp-quiet" onClick={onAdd}>
+            Add to dictionary
+          </button>
+        )}
         <button type="button" className="pp-quiet" onClick={onIgnore}>
           Ignore
         </button>
