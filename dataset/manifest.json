@@ -1,0 +1,176 @@
+{
+  "packs": [
+    {
+      "id": "coding",
+      "name": "Coding",
+      "description": "Software, cloud and developer terms such as CloudFormation, kubectl and VPC.",
+      "match": "domain",
+      "files": [
+        {
+          "name": "main.txt",
+          "variant": null,
+          "words": 13868,
+          "bytes": 113217,
+          "hash": "bd7bfa5eaf325779",
+          "licence": "CC-BY-4.0",
+          "licenceClass": "permissive",
+          "sources": [
+            "cspell-software-terms",
+            "cspell-fullstack",
+            "cspell-aws",
+            "cspell-k8s",
+            "cspell-docker",
+            "cspell-git",
+            "cspell-filetypes",
+            "vim-dirtytalk",
+            "scowl"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "names-places",
+      "name": "Names and places",
+      "description": "People's names, companies, cities and countries. Only counted as correct when capitalised.",
+      "match": "names",
+      "files": [
+        {
+          "name": "main.txt",
+          "variant": null,
+          "words": 38224,
+          "bytes": 315010,
+          "hash": "69f7069ec1dacc97",
+          "licence": "CC-BY-4.0",
+          "licenceClass": "permissive",
+          "sources": [
+            "scowl-census-names",
+            "sigpwned-names",
+            "cspell-companies",
+            "geonames-cities",
+            "geonames-countries"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "description": "Scientific, mathematical and data-science terms.",
+      "match": "domain",
+      "files": [
+        {
+          "name": "main-us.txt",
+          "variant": "us",
+          "words": 16151,
+          "bytes": 204112,
+          "hash": "fb26d586b1639789",
+          "licence": "CC-BY-4.0",
+          "licenceClass": "permissive",
+          "sources": [
+            "cspell-scientific-terms-us"
+          ]
+        },
+        {
+          "name": "main-gb.txt",
+          "variant": "gb",
+          "words": 7318,
+          "bytes": 122721,
+          "hash": "9a8504181d25fb8c",
+          "licence": "CC-BY-4.0",
+          "licenceClass": "permissive",
+          "sources": [
+            "cspell-scientific-terms-gb"
+          ]
+        },
+        {
+          "name": "main.txt",
+          "variant": null,
+          "words": 818649,
+          "bytes": 9727929,
+          "hash": "7b905f09a4f0e27d",
+          "licence": "CC-BY-4.0",
+          "licenceClass": "permissive",
+          "sources": [
+            "cspell-scientific-terms-us",
+            "cspell-scientific-terms-gb",
+            "cspell-data-science",
+            "acamedic"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical",
+      "name": "Medical",
+      "description": "Medical terms and drug names.",
+      "match": "domain",
+      "files": [
+        {
+          "name": "gpl-3.0.txt",
+          "variant": null,
+          "words": 94479,
+          "bytes": 1039566,
+          "hash": "ff365b22d0c4813e",
+          "licence": "GPL-3.0",
+          "licenceClass": "copyleft",
+          "sources": [
+            "hunspell-en-med-glut",
+            "cspell-medicalterms"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legal-finance",
+      "name": "Legal and finance",
+      "description": "Legal, accounting, financial and cryptocurrency terms.",
+      "match": "domain",
+      "files": [
+        {
+          "name": "cc-by-sa-4.0.txt",
+          "variant": null,
+          "words": 18129,
+          "bytes": 156866,
+          "hash": "4c20084817003869",
+          "licence": "CC-BY-SA-4.0",
+          "licenceClass": "share-alike",
+          "sources": [
+            "lexpredict-legal-dictionary"
+          ]
+        },
+        {
+          "name": "main.txt",
+          "variant": null,
+          "words": 611,
+          "bytes": 3414,
+          "hash": "6a152e2775f26c8e",
+          "licence": "CC-BY-4.0",
+          "licenceClass": "permissive",
+          "sources": [
+            "cspell-cryptocurrencies"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "description": "Gaming and game-development terms.",
+      "match": "domain",
+      "files": [
+        {
+          "name": "main.txt",
+          "variant": null,
+          "words": 173,
+          "bytes": 1221,
+          "hash": "b70e2304349ab691",
+          "licence": "CC-BY-4.0",
+          "licenceClass": "permissive",
+          "sources": [
+            "cspell-gaming-terms"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 // Drops words Harper already handles, so the packs only hold what Harper would
 // otherwise flag. Node-only build tooling, never shipped: LocalLinter is fine
 // here for the same reason it is fine in tests/ (ADR 0001).
-import { LocalLinter } from 'harper.js';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { Dialect, LocalLinter } from 'harper.js';
 import { binaryInlined } from 'harper.js/binaryInlined';
 
 // Measured: ~8 KB chunks lint as fast per word as larger ones, and keep each
@@ -30,22 +32,40 @@ async function flagged(linter, words) {
   return out;
 }
 
-// Keeps a word only if Harper flags it in every dialect. Accepted everywhere:
-// Harper knows it. Accepted in some dialects only: it's a spelling variant
-// ("color"), and a pack must never override Harper's dialect advice.
-export async function createPruner(dialects) {
+// Harper's verdict on a word across dialects: flagged in all ('F'), accepted
+// in all ('A'), or accepted in some only ('V', a spelling variant like "color").
+// Variants are dropped, so a pack never overrides Harper's dialect advice.
+// Words Harper accepts everywhere are kept: Harper may accept "cloudformation"
+// as a compound yet flag "CloudFormation", and the app matches lowercase
+// entries in any casing (ADR 0011).
+// Verdicts are cached on disk, keyed by harper.js version, so a rebuild only
+// lints words it hasn't seen.
+export async function createPruner(dialects, cachePath) {
+  const version = JSON.parse(readFileSync(new URL('../../node_modules/harper.js/package.json', import.meta.url), 'utf8')).version;
+  const key = `${version}:${dialects.join(',')}:v3`;
+  // A Map, not an object: words like "constructor" are real entries.
+  let cache = new Map();
+  try {
+    const saved = JSON.parse(readFileSync(cachePath, 'utf8'));
+    if (saved.key === key) cache = new Map(saved.verdicts);
+  } catch {
+    // No cache yet.
+  }
   const linters = [];
   for (const dialect of dialects) {
-    const linter = new LocalLinter({ binary: binaryInlined, dialect });
+    // harper.js wants the Dialect enum: a name string is silently ignored and
+    // every linter falls back to American.
+    const linter = new LocalLinter({ binary: binaryInlined, dialect: Dialect[dialect] });
     await linter.setup();
     linters.push(linter);
   }
   return async (words) => {
-    let keep = words;
-    for (const linter of linters) {
-      const bad = await flagged(linter, keep);
-      keep = keep.filter((w) => bad.has(w));
-    }
-    return keep;
+    const unseen = words.filter((w) => !cache.has(w));
+    const counts = new Map(unseen.map((w) => [w, 0]));
+    for (const linter of linters) for (const w of await flagged(linter, unseen)) counts.set(w, counts.get(w) + 1);
+    for (const [w, n] of counts) cache.set(w, n === linters.length ? 'F' : n === 0 ? 'A' : 'V');
+    mkdirSync(dirname(cachePath), { recursive: true });
+    writeFileSync(cachePath, JSON.stringify({ key, verdicts: [...cache] }));
+    return words.filter((w) => cache.get(w) !== 'V');
   };
 }

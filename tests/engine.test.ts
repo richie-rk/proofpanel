@@ -2,8 +2,6 @@
 // itself. LocalLinter is allowed here because these run in Node, never in the
 // app (ADR 0001). binaryInlined because harper.js can't load `binary` in Node
 // on Windows: it turns the file URL into C:\C:\... (ADR 0004).
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { LocalLinter, SuggestionKind } from 'harper.js';
 import { binaryInlined } from 'harper.js/binaryInlined';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -158,18 +156,27 @@ describe('dictionary packs against Harper', () => {
     expect(kept).toContain('pune');
     expect(kept).toContain('Teh');
   });
+
+  it("never hides Harper's dialect advice, even with every pack on", async () => {
+    const text = 'The colour of anaemia, analysed.';
+    const flaggedIn = (issues: Issue[]) => issues.filter((i) => i.category === SPELLING).map((i) => text.slice(i.start, i.end));
+    const before = flaggedIn(await issuesOf(text));
+    expect(before).toEqual(expect.arrayContaining(['colour', 'anaemia']));
+    const all = { domain: packFiles('coding', 'science', 'medical', 'legal-finance', 'gaming'), names: packFiles('names-places'), personal: new Set<string>() };
+    expect(flaggedIn(filterIssues(text, await issuesOf(text), all))).toEqual(before);
+  });
 });
 
-// Every file of the given packs in dataset/, as the app would load them for American English.
+// dataset/ as committed, read through Vite (the app tsconfig has no Node types).
+const datasetFiles = import.meta.glob<string>('../dataset/**/*.txt', { query: '?raw', import: 'default', eager: true });
+const manifest = import.meta.glob<{ packs: { id: string; files: { name: string; variant: 'us' | 'gb' | null }[] }[] }>(
+  '../dataset/manifest.json',
+  { import: 'default', eager: true },
+)['../dataset/manifest.json'];
+
+// Every file of the given packs, as the app would load them for American English.
 function packFiles(...ids: string[]) {
-  const manifest = JSON.parse(readFileSync(resolve(import.meta.dirname, '../dataset/manifest.json'), 'utf8')) as {
-    packs: { id: string; files: { name: string; variant: 'us' | 'gb' | null }[] }[];
-  };
   return manifest.packs
     .filter((pack) => ids.includes(pack.id))
-    .flatMap((pack) =>
-      filesFor(pack.files, 'American').map((file) =>
-        sortedWordList(readFileSync(resolve(import.meta.dirname, '../dataset', pack.id, file.name), 'utf8')),
-      ),
-    );
+    .flatMap((pack) => filesFor(pack.files, 'American').map((file) => sortedWordList(datasetFiles[`../dataset/${pack.id}/${file.name}`])));
 }

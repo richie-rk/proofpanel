@@ -9,6 +9,7 @@ import {
   parseAff,
   parseCspellWords,
   parseCsv,
+  parseVarcon,
   sortUnique,
   tokenize,
 } from '../scripts/build-dictionaries/lib.mjs';
@@ -121,5 +122,12 @@ describe('files within a pack', () => {
 
   it('sorts by UTF-16 code unit, the order the app binary-searches in', () => {
     expect(sortUnique(['b', 'B', 'a', 'é', 'Z', 'a'])).toEqual(['B', 'Z', 'a', 'b', 'é']);
+  });
+});
+
+describe('parseVarcon', () => {
+  it('collects every spelling of every variant entry, lowercased, ignoring tags and notes', () => {
+    const words = parseVarcon('A: color / B: colour\nA Cv: Analyze / B: analyse # note | more\n# comment\n');
+    expect([...words].sort()).toEqual(['analyse', 'analyze', 'color', 'colour']);
   });
 });

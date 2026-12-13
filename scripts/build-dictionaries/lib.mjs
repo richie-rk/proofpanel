@@ -200,3 +200,19 @@ export function dedupeAcrossFiles(files) {
   }
   return out;
 }
+
+// SCOWL's VarCon lists every American/British/Canadian/Australian spelling
+// pair, one entry per line: "A: color / B: colour # note". Returns every
+// spelling in it, lowercased: the words whose correctness depends on dialect.
+export function parseVarcon(text) {
+  const words = new Set();
+  for (const line of text.split(/\r?\n/)) {
+    const body = line.replace(/#.*$/, '').split('|')[0];
+    for (const part of body.split('/')) {
+      const colon = part.indexOf(':');
+      if (colon === -1) continue;
+      for (const word of tokenize(part.slice(colon + 1))) words.add(word.toLowerCase());
+    }
+  }
+  return words;
+}

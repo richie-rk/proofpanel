@@ -19,3 +19,4 @@ export function fileName(route: { file: string }, variant: string | undefined): 
 export function sortUnique(words: string[]): string[];
 export function hoistSharedVariants(files: Map<string, string[]>): Map<string, string[]>;
 export function dedupeAcrossFiles(files: Map<string, string[]>): Map<string, string[]>;
+export function parseVarcon(text: string): Set<string>;

@@ -12,7 +12,7 @@ import { gunzipSync } from 'node:zlib';
 import { importTrie, iteratorTrieWords } from 'cspell-trie-lib';
 import { renderCredits, renderLicence, renderReadme } from './docs.mjs';
 import { fetchSource, readZipEntry } from './fetch.mjs';
-import { dedupeAcrossFiles, expandHunspell, hoistSharedVariants, fileName, licenceRoute, parseAff, parseCspellWords, parseCsv, tokenize } from './lib.mjs';
+import { dedupeAcrossFiles, expandHunspell, hoistSharedVariants, parseVarcon, fileName, licenceRoute, parseAff, parseCspellWords, parseCsv, tokenize } from './lib.mjs';
 import { createPruner } from './prune.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -100,7 +100,9 @@ for (const source of config.sources) {
   console.log(`+ ${source.id}: ${words.length} words -> ${pack.id}/${name}`);
 }
 
-const pruner = prune ? await createPruner(['American', 'British']) : null;
+const pruner = prune ? await createPruner(['American', 'British'], join(cacheDir, 'harper-verdicts.json')) : null;
+// For packs too big to lint whole: the dialect-dependent spellings to check.
+const varcon = prune && dirs.has('scowl') ? parseVarcon(readFileSync(join(dirs.get('scowl'), 'varcon/varcon.txt'), 'utf8')) : null;
 
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
@@ -112,7 +114,17 @@ for (const pack of packs.values()) {
   const hoisted = hoistSharedVariants(new Map([...pack.files].map(([name, e]) => [name, [...new Set(e.words)]])));
   const lists = new Map();
   for (const [name, unique] of hoisted) {
-    const kept = pruner ? await pruner(unique) : unique;
+    // Harper's spelling check builds suggestions for every word it flags, which
+    // makes it slow on lists that are nearly all unknown words (~50 words a
+    // second). The Science and Medical packs are hundreds of thousands of such
+    // words, so they only lint the words VarCon lists as dialect spellings
+    // (ADR 0010): those are the ones that could override dialect advice.
+    let kept = unique;
+    if (pruner && pack.prune !== false) kept = await pruner(unique);
+    else if (pruner && varcon) {
+      const safe = new Set(await pruner(unique.filter((w) => varcon.has(w.toLowerCase()))));
+      kept = unique.filter((w) => !varcon.has(w.toLowerCase()) || safe.has(w));
+    }
     console.log(`  ${pack.id}/${name}: ${unique.length} unique, ${kept.length} after Harper (${new Date().toISOString().slice(11, 19)})`);
     lists.set(name, kept);
   }

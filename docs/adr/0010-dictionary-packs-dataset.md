@@ -22,10 +22,13 @@ several open sources.
 - Every source is reduced to single words (Harper checks spelling one word at
   a time). Hunspell sources have their affixes expanded; cspell tries are
   decoded with `cspell-trie-lib`.
-- Words Harper already accepts in both American and British English are
-  dropped, and so are words it accepts in only one (spelling variants such as
-  "color"), so a pack never overrides a dialect's advice. The pass uses
-  `LocalLinter` in Node: build tooling, never shipped, like `tests/`.
+- Words Harper accepts in only one of American and British English (spelling
+  variants such as "color") are dropped, so a pack never overrides a
+  dialect's advice. Words Harper accepts in both are kept: Harper accepts
+  "cloudformation" as a compound yet flags "CloudFormation", and lowercase
+  entries match in any casing (ADR 0011). The pass uses `LocalLinter` in
+  Node: build tooling, never shipped, like `tests/`. `LocalLinter` takes the
+  `Dialect` enum; a name string is silently ignored.
 - Licences route the words:
   - Permissive (MIT, BSD, public domain, CC0, CC BY) merge into the pack's
     `main.txt`, published as CC BY 4.0 (`dataset/LICENSE`).
@@ -57,5 +60,13 @@ several open sources.
 - The Science pack is large (most of it species and taxonomy names from
   cspell's scientific-terms). It is the only pack big enough to matter for
   download size; see ADR 0012 for how it is loaded.
-- Rebuilding takes several minutes, mostly the Harper pass over the Science
-  pack. `--no-prune` skips it while iterating on sources.
+- Harper builds suggestions for every word it flags, so the pruning pass runs
+  at roughly 50 words a second on lists of mostly unknown words. The Science
+  (~820,000 words) and Medical (~95,000) packs would take hours, so they set
+  `"prune": false`: only their words that SCOWL's VarCon lists as dialect
+  spellings (about 30,000 known pairs) are checked. Both packs held "colour",
+  "analyse" and "anaemia" before this check. A dialect spelling VarCon doesn't
+  know could still slip through in those two packs.
+- Verdicts are cached in `.cache/dictionaries/harper-verdicts.json`, keyed by
+  the harper.js version, so a rebuild only lints new words. A first build
+  takes about ten minutes; `--no-prune` skips the pass entirely.

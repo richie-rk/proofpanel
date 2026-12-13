@@ -8,7 +8,7 @@ export interface WordList {
 }
 
 export interface Lexicon {
-  // Entries that also accept their capitalised and ALL-CAPS forms.
+  // Lowercase entries match in any casing; others only exactly.
   domain: readonly WordList[];
   // Entries that only count when capitalised, so "pune" stays flagged.
   names: readonly WordList[];
@@ -62,10 +62,12 @@ const capitalised = (word: string) => word.charAt(0).toUpperCase() + word.slice(
 export function accepts(word: string, lexicon: Lexicon): boolean {
   if (lexicon.personal.has(word)) return true;
   if (inAny(lexicon.domain, word)) return true;
-  // A lowercase entry also covers the sentence-start and ALL-CAPS forms;
-  // a mixed-case entry (CloudFormation) only ever matches itself.
+  // A lowercase entry covers any casing: sources like cspell's AWS list store
+  // "cloudformation", which people write "CloudFormation". A word that differs
+  // from a real term only in case isn't a misspelling. A mixed-case entry
+  // (CloudFormation) only ever matches itself.
   const lower = word.toLowerCase();
-  if ((word === capitalised(lower) || word === word.toUpperCase()) && inAny(lexicon.domain, lower)) return true;
+  if (inAny(lexicon.domain, lower)) return true;
   // Names need an uppercase first letter; a character with no lowercase form isn't one.
   const first = word.charAt(0);
   if (first === first.toLowerCase()) return false;

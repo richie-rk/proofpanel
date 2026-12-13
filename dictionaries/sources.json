@@ -16,13 +16,15 @@
       "id": "science",
       "name": "Science",
       "description": "Scientific, mathematical and data-science terms.",
-      "match": "domain"
+      "match": "domain",
+      "prune": false
     },
     {
       "id": "medical",
       "name": "Medical",
       "description": "Medical terms and drug names.",
-      "match": "domain"
+      "match": "domain",
+      "prune": false
     },
     {
       "id": "chemistry",
@@ -49,17 +51,45 @@
       "name": "cspell Software Terms dictionary",
       "pack": "coding",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/software-terms",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-software-terms", "version": "5.4.11" },
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-software-terms",
+        "version": "5.4.11"
+      },
       "files": [
-        { "path": "package/dict/softwareTerms.txt.gz", "format": "cspell-words" },
-        { "path": "package/dict/computing-acronyms.txt", "format": "cspell-words" },
-        { "path": "package/dict/networkingTerms.txt", "format": "cspell-words" },
-        { "path": "package/dict/software-tools.txt", "format": "cspell-words" },
-        { "path": "package/dict/webServices.txt", "format": "cspell-words" },
-        { "path": "package/dict/coding-compound-terms.txt", "format": "cspell-words" },
-        { "path": "package/dict/software-terms-alternative.txt", "format": "cspell-words" }
+        {
+          "path": "package/dict/softwareTerms.txt.gz",
+          "format": "cspell-words"
+        },
+        {
+          "path": "package/dict/computing-acronyms.txt",
+          "format": "cspell-words"
+        },
+        {
+          "path": "package/dict/networkingTerms.txt",
+          "format": "cspell-words"
+        },
+        {
+          "path": "package/dict/software-tools.txt",
+          "format": "cspell-words"
+        },
+        {
+          "path": "package/dict/webServices.txt",
+          "format": "cspell-words"
+        },
+        {
+          "path": "package/dict/coding-compound-terms.txt",
+          "format": "cspell-words"
+        },
+        {
+          "path": "package/dict/software-terms-alternative.txt",
+          "format": "cspell-words"
+        }
       ],
       "licenceFile": "package/LICENSE"
     },
@@ -68,10 +98,22 @@
       "name": "cspell Fullstack dictionary",
       "pack": "coding",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/fullstack",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-fullstack", "version": "3.2.9" },
-      "files": [{ "path": "package/dict/fullstack.txt", "format": "cspell-words" }],
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-fullstack",
+        "version": "3.2.9"
+      },
+      "files": [
+        {
+          "path": "package/dict/fullstack.txt",
+          "format": "cspell-words"
+        }
+      ],
       "licenceFile": "package/LICENSE"
     },
     {
@@ -79,10 +121,22 @@
       "name": "cspell AWS dictionary",
       "pack": "coding",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/aws",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-aws", "version": "4.0.17" },
-      "files": [{ "path": "package/dict/aws.txt", "format": "cspell-words" }],
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-aws",
+        "version": "4.0.17"
+      },
+      "files": [
+        {
+          "path": "package/dict/aws.txt",
+          "format": "cspell-words"
+        }
+      ],
       "licenceFile": "package/LICENSE"
     },
     {
@@ -90,10 +144,22 @@
       "name": "cspell Kubernetes dictionary",
       "pack": "coding",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/k8s",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-k8s", "version": "1.0.13" },
-      "files": [{ "path": "package/dict/k8s.txt", "format": "cspell-words" }],
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-k8s",
+        "version": "1.0.13"
+      },
+      "files": [
+        {
+          "path": "package/dict/k8s.txt",
+          "format": "cspell-words"
+        }
+      ],
       "licenceFile": "package/LICENSE"
     },
     {
@@ -101,10 +167,22 @@
       "name": "cspell Docker dictionary",
       "pack": "coding",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/docker",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-docker", "version": "1.1.17" },
-      "files": [{ "path": "package/dict/docker-words.txt.gz", "format": "cspell-words" }],
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-docker",
+        "version": "1.1.17"
+      },
+      "files": [
+        {
+          "path": "package/dict/docker-words.txt.gz",
+          "format": "cspell-words"
+        }
+      ],
       "licenceFile": "package/LICENSE"
     },
     {
@@ -112,10 +190,22 @@
       "name": "cspell Git dictionary",
       "pack": "coding",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/git",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-git", "version": "3.1.1" },
-      "files": [{ "path": "package/dict/git-terms.txt", "format": "cspell-words" }],
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-git",
+        "version": "3.1.1"
+      },
+      "files": [
+        {
+          "path": "package/dict/git-terms.txt",
+          "format": "cspell-words"
+        }
+      ],
       "licenceFile": "package/LICENSE"
     },
     {
@@ -123,10 +213,22 @@
       "name": "cspell File Types dictionary",
       "pack": "coding",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/filetypes",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-filetypes", "version": "3.0.18" },
-      "files": [{ "path": "package/filetypes.txt.gz", "format": "cspell-words" }],
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-filetypes",
+        "version": "3.0.18"
+      },
+      "files": [
+        {
+          "path": "package/filetypes.txt.gz",
+          "format": "cspell-words"
+        }
+      ],
       "licenceFile": "package/LICENSE"
     },
     {
@@ -134,18 +236,49 @@
       "name": "vim-dirtytalk programming word lists",
       "pack": "coding",
       "url": "https://github.com/psliwka/vim-dirtytalk",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Piotr Śliwka and vim-dirtytalk contributors. Its lists were scraped from Bjarne Stroustrup's homepage, BusyBox, Docker, GNU coreutils, Kubernetes, MDN, Nerd Fonts, Python, Simple Icons, The Open Group Base Specifications, Wikipedia, file-extension-list and vim-polyglot.",
-      "fetch": { "type": "git", "repo": "psliwka/vim-dirtytalk", "commit": "aa57ba902b04341a04ff97214360f56856493583" },
+      "fetch": {
+        "type": "git",
+        "repo": "psliwka/vim-dirtytalk",
+        "commit": "aa57ba902b04341a04ff97214360f56856493583"
+      },
       "files": [
-        { "path": "wordlists/acronyms.words", "format": "cspell-words" },
-        { "path": "wordlists/algorithms.words", "format": "cspell-words" },
-        { "path": "wordlists/brands.words", "format": "cspell-words" },
-        { "path": "wordlists/docker.words", "format": "cspell-words" },
-        { "path": "wordlists/git.words", "format": "cspell-words" },
-        { "path": "wordlists/kubernetes.words", "format": "cspell-words" },
-        { "path": "wordlists/prometheus.words", "format": "cspell-words" },
-        { "path": "wordlists/unix.words", "format": "cspell-words" }
+        {
+          "path": "wordlists/acronyms.words",
+          "format": "cspell-words"
+        },
+        {
+          "path": "wordlists/algorithms.words",
+          "format": "cspell-words"
+        },
+        {
+          "path": "wordlists/brands.words",
+          "format": "cspell-words"
+        },
+        {
+          "path": "wordlists/docker.words",
+          "format": "cspell-words"
+        },
+        {
+          "path": "wordlists/git.words",
+          "format": "cspell-words"
+        },
+        {
+          "path": "wordlists/kubernetes.words",
+          "format": "cspell-words"
+        },
+        {
+          "path": "wordlists/prometheus.words",
+          "format": "cspell-words"
+        },
+        {
+          "path": "wordlists/unix.words",
+          "format": "cspell-words"
+        }
       ],
       "licenceFile": "LICENSE"
     },
@@ -154,12 +287,25 @@
       "name": "SCOWL (Spell Checker Oriented Word Lists): Jargon File lists",
       "pack": "coding",
       "url": "https://github.com/en-wl/wordlist",
-      "licence": { "spdx": "MIT-like (SCOWL)", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT-like (SCOWL)",
+        "class": "permissive"
+      },
       "credit": "Kevin Atkinson and SCOWL. The jargon lists come from the Unofficial Jargon File Word Lists, derived from The Jargon File (public domain).",
-      "fetch": { "type": "git", "repo": "en-wl/wordlist", "commit": "7e41e52afd0a6f28e5c93faa504d123da7635db3" },
+      "fetch": {
+        "type": "git",
+        "repo": "en-wl/wordlist",
+        "commit": "7e41e52afd0a6f28e5c93faa504d123da7635db3"
+      },
       "files": [
-        { "path": "jargon-wl/common.lst", "format": "cspell-words" },
-        { "path": "jargon-wl/word.lst", "format": "cspell-words" }
+        {
+          "path": "jargon-wl/common.lst",
+          "format": "cspell-words"
+        },
+        {
+          "path": "jargon-wl/word.lst",
+          "format": "cspell-words"
+        }
       ],
       "licenceFile": "scowl/Copyright"
     },
@@ -168,13 +314,35 @@
       "name": "SCOWL: 1990 US Census name lists (top 1,000 of each)",
       "pack": "names-places",
       "url": "https://github.com/en-wl/wordlist",
-      "licence": { "spdx": "Public domain (US government work)", "class": "permissive" },
+      "licence": {
+        "spdx": "Public domain (US government work)",
+        "class": "permissive"
+      },
       "credit": "US Census Bureau, 1990 census name files, as distributed with SCOWL by Kevin Atkinson",
-      "fetch": { "type": "git", "repo": "en-wl/wordlist", "commit": "7e41e52afd0a6f28e5c93faa504d123da7635db3" },
+      "fetch": {
+        "type": "git",
+        "repo": "en-wl/wordlist",
+        "commit": "7e41e52afd0a6f28e5c93faa504d123da7635db3"
+      },
       "files": [
-        { "path": "other/census-names-1990.zip", "format": "census-top", "entry": "dist.all.last", "top": 1000 },
-        { "path": "other/census-names-1990.zip", "format": "census-top", "entry": "dist.female.first", "top": 1000 },
-        { "path": "other/census-names-1990.zip", "format": "census-top", "entry": "dist.male.first", "top": 1000 }
+        {
+          "path": "other/census-names-1990.zip",
+          "format": "census-top",
+          "entry": "dist.all.last",
+          "top": 1000
+        },
+        {
+          "path": "other/census-names-1990.zip",
+          "format": "census-top",
+          "entry": "dist.female.first",
+          "top": 1000
+        },
+        {
+          "path": "other/census-names-1990.zip",
+          "format": "census-top",
+          "entry": "dist.male.first",
+          "top": 1000
+        }
       ],
       "licenceFile": "scowl/Copyright"
     },
@@ -183,12 +351,31 @@
       "name": "Popular names by country (forenames and surnames)",
       "pack": "names-places",
       "url": "https://github.com/sigpwned/popular-names-by-country-dataset",
-      "licence": { "spdx": "CC0-1.0", "class": "permissive" },
+      "licence": {
+        "spdx": "CC0-1.0",
+        "class": "permissive"
+      },
       "credit": "Andy Boothe (sigpwned)",
-      "fetch": { "type": "git", "repo": "sigpwned/popular-names-by-country-dataset", "commit": "eb62e13d4d62dd96cdfae79d293a02066352205f" },
+      "fetch": {
+        "type": "git",
+        "repo": "sigpwned/popular-names-by-country-dataset",
+        "commit": "eb62e13d4d62dd96cdfae79d293a02066352205f"
+      },
       "files": [
-        { "path": "common-forenames-by-country.csv", "format": "csv", "columns": ["Romanized Name"] },
-        { "path": "common-surnames-by-country.csv", "format": "csv", "columns": ["Romanized Name"] }
+        {
+          "path": "common-forenames-by-country.csv",
+          "format": "csv",
+          "columns": [
+            "Romanized Name"
+          ]
+        },
+        {
+          "path": "common-surnames-by-country.csv",
+          "format": "csv",
+          "columns": [
+            "Romanized Name"
+          ]
+        }
       ],
       "licenceFile": "LICENSE"
     },
@@ -197,10 +384,16 @@
       "name": "Names Commons Dataset (BenchCommons)",
       "pack": "names-places",
       "url": "https://github.com/BenchCommons/dataset-names",
-      "licence": { "spdx": "CC-BY-4.0", "class": "permissive" },
+      "licence": {
+        "spdx": "CC-BY-4.0",
+        "class": "permissive"
+      },
       "credit": "Names Commons Dataset, BenchCommons (https://github.com/BenchCommons/dataset-names), licensed under CC BY 4.0. Upstream sources and notices: see its ATTRIBUTION.txt, which must be kept with the data.",
       "disabled": "Its data is published only as GitHub release assets, which this build could not download, and no release tag was pinned. To enable: pick a release tag, add a url fetch for given_names.csv, family_names.csv and ATTRIBUTION.txt, and copy ATTRIBUTION.txt into dataset/ beside the names pack.",
-      "fetch": { "type": "url", "url": "https://github.com/BenchCommons/dataset-names/releases" },
+      "fetch": {
+        "type": "url",
+        "url": "https://github.com/BenchCommons/dataset-names/releases"
+      },
       "files": []
     },
     {
@@ -208,10 +401,22 @@
       "name": "cspell Companies dictionary",
       "pack": "names-places",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/companies",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-companies", "version": "3.2.14" },
-      "files": [{ "path": "package/dict/companies.txt", "format": "cspell-words" }],
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-companies",
+        "version": "3.2.14"
+      },
+      "files": [
+        {
+          "path": "package/dict/companies.txt",
+          "format": "cspell-words"
+        }
+      ],
       "licenceFile": "package/LICENSE"
     },
     {
@@ -219,10 +424,25 @@
       "name": "GeoNames cities15000, via datasets/world-cities (city names only)",
       "pack": "names-places",
       "url": "https://github.com/datasets/world-cities",
-      "licence": { "spdx": "CC-BY-4.0", "class": "permissive" },
+      "licence": {
+        "spdx": "CC-BY-4.0",
+        "class": "permissive"
+      },
       "credit": "GeoNames (https://www.geonames.org/), licensed under CC BY 4.0, via the datasets/world-cities data package. Changed: reduced to the city name column and split into single words. The world-cities country column (from pycountry, LGPL) is not used.",
-      "fetch": { "type": "git", "repo": "datasets/world-cities", "commit": "0cd5d68d725cfa71e28a4eca4408e2fabd4a5b0e" },
-      "files": [{ "path": "data/world-cities.csv", "format": "csv", "columns": ["name"] }],
+      "fetch": {
+        "type": "git",
+        "repo": "datasets/world-cities",
+        "commit": "0cd5d68d725cfa71e28a4eca4408e2fabd4a5b0e"
+      },
+      "files": [
+        {
+          "path": "data/world-cities.csv",
+          "format": "csv",
+          "columns": [
+            "name"
+          ]
+        }
+      ],
       "licenceFile": "ATTRIBUTION.txt"
     },
     {
@@ -230,14 +450,22 @@
       "name": "GeoNames countryInfo.txt (country and capital names)",
       "pack": "names-places",
       "url": "https://download.geonames.org/export/dump/countryInfo.txt",
-      "licence": { "spdx": "CC-BY-4.0", "class": "permissive" },
+      "licence": {
+        "spdx": "CC-BY-4.0",
+        "class": "permissive"
+      },
       "credit": "GeoNames (https://www.geonames.org/), licensed under CC BY 4.0. Changed: reduced to country and capital names and split into single words.",
       "fetch": {
         "type": "url",
         "url": "https://download.geonames.org/export/dump/countryInfo.txt",
         "sha256": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
       },
-      "files": [{ "path": "countryInfo.txt", "format": "geonames-countries" }]
+      "files": [
+        {
+          "path": "countryInfo.txt",
+          "format": "geonames-countries"
+        }
+      ]
     },
     {
       "id": "cspell-scientific-terms-us",
@@ -245,12 +473,25 @@
       "pack": "science",
       "variant": "us",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/scientific-terms-us",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors; words from John Petrie's LifeBlag",
-      "fetch": { "type": "npm", "package": "@cspell/dict-scientific-terms-us", "version": "3.1.2" },
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-scientific-terms-us",
+        "version": "3.1.2"
+      },
       "files": [
-        { "path": "package/dict/custom_scientific_US.trie.gz", "format": "cspell-trie" },
-        { "path": "package/dict/mathematics_US.txt.gz", "format": "cspell-words" }
+        {
+          "path": "package/dict/custom_scientific_US.trie.gz",
+          "format": "cspell-trie"
+        },
+        {
+          "path": "package/dict/mathematics_US.txt.gz",
+          "format": "cspell-words"
+        }
       ],
       "licenceFile": "package/LICENSE"
     },
@@ -260,10 +501,22 @@
       "pack": "science",
       "variant": "gb",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/scientific-terms-gb",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-scientific-terms-gb", "version": "1.0.7" },
-      "files": [{ "path": "package/dict/scientific-terms-gb.trie.gz", "format": "cspell-trie" }],
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-scientific-terms-gb",
+        "version": "1.0.7"
+      },
+      "files": [
+        {
+          "path": "package/dict/scientific-terms-gb.trie.gz",
+          "format": "cspell-trie"
+        }
+      ],
       "licenceFile": "package/LICENSE"
     },
     {
@@ -271,13 +524,29 @@
       "name": "cspell Data Science dictionary",
       "pack": "science",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/data-science",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-data-science", "version": "2.0.17" },
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-data-science",
+        "version": "2.0.17"
+      },
       "files": [
-        { "path": "package/dict/data-science.txt", "format": "cspell-words" },
-        { "path": "package/dict/data-science-models.txt", "format": "cspell-words" },
-        { "path": "package/dict/data-science-tools.txt", "format": "cspell-words" }
+        {
+          "path": "package/dict/data-science.txt",
+          "format": "cspell-words"
+        },
+        {
+          "path": "package/dict/data-science-models.txt",
+          "format": "cspell-words"
+        },
+        {
+          "path": "package/dict/data-science-tools.txt",
+          "format": "cspell-words"
+        }
       ],
       "licenceFile": "package/LICENSE"
     },
@@ -286,18 +555,57 @@
       "name": "Acamedic: The Academic Dictionary (academic word lists)",
       "pack": "science",
       "url": "https://github.com/emareg/acamedic",
-      "licence": { "spdx": "CC-BY-4.0", "class": "permissive" },
+      "licence": {
+        "spdx": "CC-BY-4.0",
+        "class": "permissive"
+      },
       "credit": "emareg and Acamedic contributors, licensed under CC BY 4.0. Changed: affixes expanded and words merged.",
-      "fetch": { "type": "git", "repo": "emareg/acamedic", "commit": "e18ab43058f5afc32d5f0497099ecabf33ed233b" },
+      "fetch": {
+        "type": "git",
+        "repo": "emareg/acamedic",
+        "commit": "e18ab43058f5afc32d5f0497099ecabf33ed233b"
+      },
       "files": [
-        { "path": "src/academic/en_US_biota.dic", "format": "hunspell", "aff": "en-Academic.aff" },
-        { "path": "src/academic/en_US_chem.dic", "format": "hunspell", "aff": "en-Academic.aff" },
-        { "path": "src/academic/en_US_computer.dic", "format": "hunspell", "aff": "en-Academic.aff" },
-        { "path": "src/academic/en_US_math.dic", "format": "hunspell", "aff": "en-Academic.aff" },
-        { "path": "src/academic/en_US_med.dic", "format": "hunspell", "aff": "en-Academic.aff" },
-        { "path": "src/academic/en_US_physics.dic", "format": "hunspell", "aff": "en-Academic.aff" },
-        { "path": "src/academic/en_US_tech.dic", "format": "hunspell", "aff": "en-Academic.aff" },
-        { "path": "src/academic/en_US_unit.dic", "format": "hunspell", "aff": "en-Academic.aff" }
+        {
+          "path": "src/academic/en_US_biota.dic",
+          "format": "hunspell",
+          "aff": "en-Academic.aff"
+        },
+        {
+          "path": "src/academic/en_US_chem.dic",
+          "format": "hunspell",
+          "aff": "en-Academic.aff"
+        },
+        {
+          "path": "src/academic/en_US_computer.dic",
+          "format": "hunspell",
+          "aff": "en-Academic.aff"
+        },
+        {
+          "path": "src/academic/en_US_math.dic",
+          "format": "hunspell",
+          "aff": "en-Academic.aff"
+        },
+        {
+          "path": "src/academic/en_US_med.dic",
+          "format": "hunspell",
+          "aff": "en-Academic.aff"
+        },
+        {
+          "path": "src/academic/en_US_physics.dic",
+          "format": "hunspell",
+          "aff": "en-Academic.aff"
+        },
+        {
+          "path": "src/academic/en_US_tech.dic",
+          "format": "hunspell",
+          "aff": "en-Academic.aff"
+        },
+        {
+          "path": "src/academic/en_US_unit.dic",
+          "format": "hunspell",
+          "aff": "en-Academic.aff"
+        }
       ],
       "licenceFile": "LICENSE"
     },
@@ -306,10 +614,24 @@
       "name": "Hunspell English medical dictionary (hunspell-en-med-glut)",
       "pack": "medical",
       "url": "https://github.com/Glutanimate/hunspell-en-med-glut",
-      "licence": { "spdx": "GPL-3.0", "class": "copyleft" },
+      "licence": {
+        "spdx": "GPL-3.0",
+        "class": "copyleft"
+      },
       "credit": "Aristotelis P. (Glutanimate), from OpenMedSpel by R. Robinson of e-MedTools and MTH-Med-Spel-Chek by Rajasekharan N. of MT-Herald. Licensed under GPL v3. Changed: affixes expanded (with SCOWL's en.aff, whose flags it uses) and words merged.",
-      "fetch": { "type": "git", "repo": "Glutanimate/hunspell-en-med-glut", "commit": "ad719a918aab5afa4131c7e9c72d9a9981181ad7" },
-      "files": [{ "path": "en_med_glut.dic", "format": "hunspell", "affSource": "scowl", "aff": "scowl/speller/en.aff" }],
+      "fetch": {
+        "type": "git",
+        "repo": "Glutanimate/hunspell-en-med-glut",
+        "commit": "ad719a918aab5afa4131c7e9c72d9a9981181ad7"
+      },
+      "files": [
+        {
+          "path": "en_med_glut.dic",
+          "format": "hunspell",
+          "affSource": "scowl",
+          "aff": "scowl/speller/en.aff"
+        }
+      ],
       "licenceFile": "LICENSE"
     },
     {
@@ -317,10 +639,22 @@
       "name": "cspell Medical Terms dictionary",
       "pack": "medical",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/medicalterms",
-      "licence": { "spdx": "GPL-3.0", "class": "copyleft" },
+      "licence": {
+        "spdx": "GPL-3.0",
+        "class": "copyleft"
+      },
       "credit": "Street Side Software and cspell-dicts contributors, based on Glutanimate's hunspell-en-med-glut. Licensed GPL-3.0-or-later.",
-      "fetch": { "type": "npm", "package": "@cspell/dict-medicalterms", "version": "4.1.9" },
-      "files": [{ "path": "package/dict/medicalterms-en.txt.gz", "format": "cspell-words" }],
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-medicalterms",
+        "version": "4.1.9"
+      },
+      "files": [
+        {
+          "path": "package/dict/medicalterms-en.txt.gz",
+          "format": "cspell-words"
+        }
+      ],
       "licenceFile": "package/LICENSE"
     },
     {
@@ -328,10 +662,16 @@
       "name": "Chemistry Dictionary for word processors, v3.0 (Adam Azman)",
       "pack": "chemistry",
       "url": "https://www.sciencebase.com/science-blog/open-access-organic-dictionary.html",
-      "licence": { "spdx": "CC (version to confirm from the download)", "class": "permissive" },
+      "licence": {
+        "spdx": "CC (version to confirm from the download)",
+        "class": "permissive"
+      },
       "credit": "Adam M. Azman, with ChemSpider (Antony Williams); hosted by Sciencebase",
       "disabled": "The Sciencebase download refused this build (HTTP 403), so the file and its Creative Commons licence text could not be read. To enable: download the v3.0 zip in a browser, read the licence inside, set the licence class (non-commercial is fine, no-derivatives must stay out), and point fetch at a local copy.",
-      "fetch": { "type": "url", "url": "https://www.sciencebase.com/science-blog/open-access-organic-dictionary.html" },
+      "fetch": {
+        "type": "url",
+        "url": "https://www.sciencebase.com/science-blog/open-access-organic-dictionary.html"
+      },
       "files": []
     },
     {
@@ -339,20 +679,88 @@
       "name": "LexPredict Legal Dictionary (legal, financial and accounting terms)",
       "pack": "legal-finance",
       "url": "https://github.com/LexPredict/lexpredict-legal-dictionary",
-      "licence": { "spdx": "CC-BY-SA-4.0", "class": "share-alike" },
+      "licence": {
+        "spdx": "CC-BY-SA-4.0",
+        "class": "share-alike"
+      },
       "credit": "LexPredict, LLC, licensed under CC BY-SA 4.0. Changed: reduced to term, name and alias columns and split into single words.",
-      "fetch": { "type": "git", "repo": "LexPredict/lexpredict-legal-dictionary", "commit": "ee6473abf27c8f8e9b5cae32db2a29b04fd8697c" },
+      "fetch": {
+        "type": "git",
+        "repo": "LexPredict/lexpredict-legal-dictionary",
+        "commit": "ee6473abf27c8f8e9b5cae32db2a29b04fd8697c"
+      },
       "files": [
-        { "path": "en/legal/common_top_law_terms.csv", "format": "csv", "columns": ["Term"] },
-        { "path": "en/legal/common_US_terms_top1000.csv", "format": "csv", "columns": ["Term"] },
-        { "path": "en/legal/common_law.csv", "format": "csv", "columns": ["Term"] },
-        { "path": "en/legal/real_estate.csv", "format": "csv", "columns": ["Term"] },
-        { "path": "en/financial/financial.csv", "format": "csv", "columns": ["Term", "Alias"] },
-        { "path": "en/accounting/us_gaap.csv", "format": "csv", "columns": ["Term"] },
-        { "path": "en/accounting/uk_gaap.csv", "format": "csv", "columns": ["Term"] },
-        { "path": "en/accounting/ifrs_iasb.csv", "format": "csv", "columns": ["Term"] },
-        { "path": "en/accounting/us_fasb.csv", "format": "csv", "columns": ["Term"] },
-        { "path": "en/accounting/us_gasb.csv", "format": "csv", "columns": ["Term"] }
+        {
+          "path": "en/legal/common_top_law_terms.csv",
+          "format": "csv",
+          "columns": [
+            "Term"
+          ]
+        },
+        {
+          "path": "en/legal/common_US_terms_top1000.csv",
+          "format": "csv",
+          "columns": [
+            "Term"
+          ]
+        },
+        {
+          "path": "en/legal/common_law.csv",
+          "format": "csv",
+          "columns": [
+            "Term"
+          ]
+        },
+        {
+          "path": "en/legal/real_estate.csv",
+          "format": "csv",
+          "columns": [
+            "Term"
+          ]
+        },
+        {
+          "path": "en/financial/financial.csv",
+          "format": "csv",
+          "columns": [
+            "Term",
+            "Alias"
+          ]
+        },
+        {
+          "path": "en/accounting/us_gaap.csv",
+          "format": "csv",
+          "columns": [
+            "Term"
+          ]
+        },
+        {
+          "path": "en/accounting/uk_gaap.csv",
+          "format": "csv",
+          "columns": [
+            "Term"
+          ]
+        },
+        {
+          "path": "en/accounting/ifrs_iasb.csv",
+          "format": "csv",
+          "columns": [
+            "Term"
+          ]
+        },
+        {
+          "path": "en/accounting/us_fasb.csv",
+          "format": "csv",
+          "columns": [
+            "Term"
+          ]
+        },
+        {
+          "path": "en/accounting/us_gasb.csv",
+          "format": "csv",
+          "columns": [
+            "Term"
+          ]
+        }
       ],
       "licenceFile": "LICENSE"
     },
@@ -361,10 +769,22 @@
       "name": "cspell Cryptocurrencies dictionary",
       "pack": "legal-finance",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/cryptocurrencies",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-cryptocurrencies", "version": "5.0.5" },
-      "files": [{ "path": "package/dict/cryptocurrencies.txt", "format": "cspell-words" }],
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-cryptocurrencies",
+        "version": "5.0.5"
+      },
+      "files": [
+        {
+          "path": "package/dict/cryptocurrencies.txt",
+          "format": "cspell-words"
+        }
+      ],
       "licenceFile": "package/LICENSE"
     },
     {
@@ -372,12 +792,25 @@
       "name": "cspell Gaming Terms dictionary",
       "pack": "gaming",
       "url": "https://github.com/streetsidesoftware/cspell-dicts/tree/main/dictionaries/gaming-terms",
-      "licence": { "spdx": "MIT", "class": "permissive" },
+      "licence": {
+        "spdx": "MIT",
+        "class": "permissive"
+      },
       "credit": "Street Side Software and cspell-dicts contributors",
-      "fetch": { "type": "npm", "package": "@cspell/dict-gaming-terms", "version": "1.1.3" },
+      "fetch": {
+        "type": "npm",
+        "package": "@cspell/dict-gaming-terms",
+        "version": "1.1.3"
+      },
       "files": [
-        { "path": "package/dict/gaming-terms.txt", "format": "cspell-words" },
-        { "path": "package/dict/game-development.txt", "format": "cspell-words" }
+        {
+          "path": "package/dict/gaming-terms.txt",
+          "format": "cspell-words"
+        },
+        {
+          "path": "package/dict/game-development.txt",
+          "format": "cspell-words"
+        }
       ],
       "licenceFile": "package/LICENSE"
     }

@@ -46,12 +46,13 @@ describe('accepts', () => {
     expect(accepts('CloudFormation', lexicon())).toBe(true);
   });
 
-  it('accepts a lowercase entry capitalised or in capitals, but no other casing', () => {
+  it('accepts a lowercase entry in any casing', () => {
     expect(accepts('kubectl', lexicon())).toBe(true);
     expect(accepts('Kubectl', lexicon())).toBe(true);
     expect(accepts('KUBECTL', lexicon())).toBe(true);
     expect(accepts('VPC', lexicon())).toBe(true);
-    expect(accepts('kubeCTL', lexicon())).toBe(false);
+    expect(accepts('MemoIzation', lexicon())).toBe(true);
+    expect(accepts('kubectx', lexicon())).toBe(false);
   });
 
   it('does not loosen a mixed-case entry', () => {

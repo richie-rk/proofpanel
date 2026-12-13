@@ -45,18 +45,19 @@ ${missing.length ? `\n### Not included yet\n\n${missing.join('\n')}\n` : ''}
   content hash, licence and sources.
 
 Every list is single words: multi-word terms are split, and words of fewer
-than two letters are dropped. Words that the Harper grammar engine already
-accepts in both American and British English are removed, and so are words it
-accepts in only one of them (spelling variants such as "color"), so a pack
-never overrides a dialect's spelling advice.
+than two letters are dropped. Words that the Harper grammar engine accepts in
+only one of American and British English (spelling variants such as "color"
+and "colour") are removed, so a pack never overrides a dialect's spelling
+advice. For the Science and Medical packs, which are too large to check whole,
+only the words SCOWL's VarCon lists as dialect spellings are checked.
 
 ## Matching
 
 Proofpanel accepts a flagged word from a pack when:
 
 - it matches an entry exactly (\`CloudFormation\`), or
-- the entry is all lowercase and the word is that entry capitalised (at the
-  start of a sentence) or in capitals (\`KUBECTL\`).
+- the entry is all lowercase and the word is that entry in any casing
+  (\`cloudformation\` covers \`CloudFormation\` and \`KUBECTL\` is \`kubectl\`).
 
 Names and places only count when the word starts with a capital letter, so a
 lowercase typo that happens to equal a name (\`pune\`, \`smith\`) is still

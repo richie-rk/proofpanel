@@ -17,9 +17,10 @@ mean a slow rebuild, and it can't express "a name only counts capitalised".
   word `text.slice(start, end)` is accepted. Nothing else is ever dropped: a
   pack says a word exists, not that it was used correctly.
 - Matching:
-  - Domain packs: an exact match, or a lowercase entry written capitalised
-    (sentence start) or in capitals. A mixed-case entry (CloudFormation) only
-    matches itself.
+  - Domain packs: an exact match, or a lowercase entry in any casing. Sources
+    such as cspell's AWS list store "cloudformation" while people write
+    "CloudFormation", and a word that differs from a real term only in case is
+    not a misspelling. A mixed-case entry only matches itself.
   - Names and places: the word must start with a capital letter, so a
     lowercase typo equal to a name ("pune", "smith") stays flagged. ALL CAPS
     of a name is accepted.
