@@ -1,4 +1,4 @@
-# 0011: Filter spelling issues after check(), outside Harper
+# 0013: Filter spelling issues after check(), outside Harper
 
 Date: 2026-12-13
 

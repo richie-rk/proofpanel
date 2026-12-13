@@ -139,7 +139,7 @@ export function expandHunspell(dicText, rules, { skipFlags = '' } = {}) {
   return words;
 }
 
-// Where a source's words may go, by licence (ADR 0010). Permissive sources
+// Where a source's words may go, by licence (ADR 0012). Permissive sources
 // merge into the pack's main file; copyleft, share-alike and non-commercial
 // ones each keep a file of their own; no-derivatives sources are left out,
 // because normalising and merging the words is itself a derivative.
@@ -157,7 +157,7 @@ export function fileName(route, variant) {
 }
 
 // Sorted by UTF-16 code unit, the same order JavaScript's < uses, because the
-// app binary-searches these files without parsing them into Sets (ADR 0011).
+// app binary-searches these files without parsing them into Sets (ADR 0013).
 export function sortUnique(words) {
   return [...new Set(words)].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 }

@@ -7,7 +7,7 @@ import { defineConfig } from 'vitest/config'
 // dataset/ sits at the top level so other projects can reuse it, outside
 // public/, so Vite doesn't know about it. This serves it at /dictionaries/ in
 // dev and copies it into dist/dictionaries/ on build, without a second
-// committed copy (ADR 0010).
+// committed copy (ADR 0012).
 function dictionaries(): Plugin {
   const source = resolve(import.meta.dirname, 'dataset')
   let outDir = 'dist'

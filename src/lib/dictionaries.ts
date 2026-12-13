@@ -1,6 +1,6 @@
 // Decides which of Harper's spelling issues the dictionary packs and the
 // personal dictionary cover. Pure: no imports beyond types, no side effects
-// (ADR 0011). Loading the packs and storing settings live in wordlists.ts.
+// (ADR 0013). Loading the packs and storing settings live in wordlists.ts.
 import type { Dialect, Issue } from './types';
 
 export interface WordList {

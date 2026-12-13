@@ -1,4 +1,4 @@
-# 0010: Dictionary packs built from open word lists into dataset/
+# 0012: Dictionary packs built from open word lists into dataset/
 
 Date: 2026-12-13
 
@@ -26,7 +26,7 @@ several open sources.
   variants such as "color") are dropped, so a pack never overrides a
   dialect's advice. Words Harper accepts in both are kept: Harper accepts
   "cloudformation" as a compound yet flags "CloudFormation", and lowercase
-  entries match in any casing (ADR 0011). The pass uses `LocalLinter` in
+  entries match in any casing (ADR 0013). The pass uses `LocalLinter` in
   Node: build tooling, never shipped, like `tests/`. `LocalLinter` takes the
   `Dialect` enum; a name string is silently ignored.
 - Licences route the words:
@@ -48,18 +48,20 @@ several open sources.
 
 ## Consequences
 
-- Two sources are not in this first build: BenchCommons names (data only in
-  GitHub release assets, which the build environment couldn't download, and
-  no release pinned yet) and the Chemistry Dictionary (Sciencebase refused the
-  download, so its exact CC licence couldn't be read). The Chemistry pack is
-  therefore absent until that is resolved. `sources.json` explains how to
-  enable each.
+- Two sources are not in this first build, and nothing was substituted:
+  - BenchCommons names: it publishes its data only as GitHub release
+    assets, and no release existed yet on 2026-12-13. Its `legacy/` lists
+    are outside its data licence, so they were not used instead.
+  - The Chemistry Dictionary: Sciencebase answers automated downloads with
+    HTTP 403, so neither the words nor the exact Creative Commons licence
+    inside the zip could be read. The Chemistry pack is therefore absent.
+  `sources.json` says how to enable each.
 - cspell's `html`, `css`, `typescript`, `node`, `npm` and `python` lists were
   left out: they are mostly language keywords, API names and package names,
   which mask typos without helping prose.
 - The Science pack is large (most of it species and taxonomy names from
   cspell's scientific-terms). It is the only pack big enough to matter for
-  download size; see ADR 0012 for how it is loaded.
+  download size; see ADR 0014 for how it is loaded.
 - Harper builds suggestions for every word it flags, so the pruning pass runs
   at roughly 50 words a second on lists of mostly unknown words. The Science
   (~820,000 words) and Medical (~95,000) packs would take hours, so they set

@@ -51,5 +51,5 @@ Harper grammar engine. GeoNames data is provided "as is" without warranty.
 
 ## Not included
 
-- Names Commons Dataset (BenchCommons): Its data is published only as GitHub release assets, which this build could not download, and no release tag was pinned. To enable: pick a release tag, add a url fetch for given_names.csv, family_names.csv and ATTRIBUTION.txt, and copy ATTRIBUTION.txt into dataset/ beside the names pack.
+- Names Commons Dataset (BenchCommons): No release has been published yet (its GitHub releases list was empty on 2026-12-13), and the data is distributed only as release assets. The repository's legacy/ lists are not covered by its data licence, so they were not used instead. To enable: pin the first release tag, add a url fetch for given_names.csv, family_names.csv and ATTRIBUTION.txt, and copy ATTRIBUTION.txt into dataset/ beside the names pack.
 - Chemistry Dictionary for word processors, v3.0 (Adam Azman): The Sciencebase download refused this build (HTTP 403), so the file and its Creative Commons licence text could not be read. To enable: download the v3.0 zip in a browser, read the licence inside, set the licence class (non-commercial is fine, no-derivatives must stay out), and point fetch at a local copy.

@@ -2,7 +2,7 @@
 //
 // Fetches every source in dictionaries/sources.json, reduces it to single
 // words, routes it by licence, drops what Harper already knows, and writes the
-// packs, manifest, README, LICENSE and CREDITS into dataset/ (ADR 0010).
+// packs, manifest, README, LICENSE and CREDITS into dataset/ (ADR 0012).
 // Pass --no-prune to skip the Harper pass while iterating on sources.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -90,7 +90,7 @@ for (const source of config.sources) {
   dirs.set(source.id, dir);
   const name = fileName(route, source.variant);
   let words = source.files.flatMap((file) => extract(file, dir, dirs));
-  // Names only count when capitalised (ADR 0011), so lowercase entries could never match.
+  // Names only count when capitalised (ADR 0013), so lowercase entries could never match.
   if (pack.match === 'names') words = words.filter((w) => /^\p{Lu}/u.test(w));
   const entry = pack.files.get(name) ?? { words: [], sources: [], licence: source.licence, variant: source.variant ?? null };
   for (const word of words) entry.words.push(word);
@@ -118,7 +118,7 @@ for (const pack of packs.values()) {
     // makes it slow on lists that are nearly all unknown words (~50 words a
     // second). The Science and Medical packs are hundreds of thousands of such
     // words, so they only lint the words VarCon lists as dialect spellings
-    // (ADR 0010): those are the ones that could override dialect advice.
+    // (ADR 0012): those are the ones that could override dialect advice.
     let kept = unique;
     if (pruner && pack.prune !== false) kept = await pruner(unique);
     else if (pruner && varcon) {
@@ -142,7 +142,7 @@ for (const pack of packs.values()) {
     const body = `${words.join('\n')}\n`;
     writeFileSync(join(outDir, pack.id, name), body);
     if (!name.startsWith('main')) {
-      // A restrictive file carries its licence text beside it (ADR 0010).
+      // A restrictive file carries its licence text beside it (ADR 0012).
       const texts = entry.sources.map((id) => {
         const { source, dir } = pack.sources.get(id);
         return `${source.name}\n${source.credit}\n\n${readFileSync(join(dir, source.licenceFile), 'utf8')}`;

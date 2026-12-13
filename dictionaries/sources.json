@@ -389,7 +389,7 @@
         "class": "permissive"
       },
       "credit": "Names Commons Dataset, BenchCommons (https://github.com/BenchCommons/dataset-names), licensed under CC BY 4.0. Upstream sources and notices: see its ATTRIBUTION.txt, which must be kept with the data.",
-      "disabled": "Its data is published only as GitHub release assets, which this build could not download, and no release tag was pinned. To enable: pick a release tag, add a url fetch for given_names.csv, family_names.csv and ATTRIBUTION.txt, and copy ATTRIBUTION.txt into dataset/ beside the names pack.",
+      "disabled": "No release has been published yet (its GitHub releases list was empty on 2026-12-13), and the data is distributed only as release assets. The repository's legacy/ lists are not covered by its data licence, so they were not used instead. To enable: pin the first release tag, add a url fetch for given_names.csv, family_names.csv and ATTRIBUTION.txt, and copy ATTRIBUTION.txt into dataset/ beside the names pack.",
       "fetch": {
         "type": "url",
         "url": "https://github.com/BenchCommons/dataset-names/releases"

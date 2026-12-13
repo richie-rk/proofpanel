@@ -75,7 +75,7 @@ export const packWords = (pack: Pack) => filesFor(pack.files, dialect).reduce((s
 
 // Starts fetching once the browser is idle, after Harper is up, so the packs
 // never compete with first paint or the first check. Same origin only, like
-// the WASM and the Word chunk (ADR 0012).
+// the WASM and the Word chunk (ADR 0014).
 export function loadWhenIdle(next: Dialect): void {
   dialect = next;
   const run = () => void load();

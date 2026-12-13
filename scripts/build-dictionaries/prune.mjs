@@ -37,7 +37,7 @@ async function flagged(linter, words) {
 // Variants are dropped, so a pack never overrides Harper's dialect advice.
 // Words Harper accepts everywhere are kept: Harper may accept "cloudformation"
 // as a compound yet flag "CloudFormation", and the app matches lowercase
-// entries in any casing (ADR 0011).
+// entries in any casing (ADR 0013).
 // Verdicts are cached on disk, keyed by harper.js version, so a rebuild only
 // lints words it hasn't seen.
 export async function createPruner(dialects, cachePath) {
