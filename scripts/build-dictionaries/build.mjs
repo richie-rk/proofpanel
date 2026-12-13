@@ -167,6 +167,10 @@ for (const pack of packs.values()) {
     name: pack.name,
     description: pack.description,
     match: pack.match,
+    // Files within a pack are deduped against each other, so this counts
+    // distinct words. A reader on one dialect gets slightly fewer (the
+    // other dialect's variant file); the app shows that figure instead.
+    words: files.reduce((sum, file) => sum + file.words, 0),
     files,
   });
 }

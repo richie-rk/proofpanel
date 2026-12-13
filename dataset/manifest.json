@@ -5,6 +5,7 @@
       "name": "Coding",
       "description": "Software, cloud and developer terms such as CloudFormation, kubectl and VPC.",
       "match": "domain",
+      "words": 13868,
       "files": [
         {
           "name": "main.txt",
@@ -33,6 +34,7 @@
       "name": "Names and places",
       "description": "People's names, companies, cities and countries. Only counted as correct when capitalised.",
       "match": "names",
+      "words": 38224,
       "files": [
         {
           "name": "main.txt",
@@ -57,6 +59,7 @@
       "name": "Science",
       "description": "Scientific, mathematical and data-science terms.",
       "match": "domain",
+      "words": 842118,
       "files": [
         {
           "name": "main-us.txt",
@@ -104,6 +107,7 @@
       "name": "Medical",
       "description": "Medical terms and drug names.",
       "match": "domain",
+      "words": 94479,
       "files": [
         {
           "name": "gpl-3.0.txt",
@@ -125,6 +129,7 @@
       "name": "Legal and finance",
       "description": "Legal, accounting, financial and cryptocurrency terms.",
       "match": "domain",
+      "words": 18740,
       "files": [
         {
           "name": "cc-by-sa-4.0.txt",
@@ -157,6 +162,7 @@
       "name": "Gaming",
       "description": "Gaming and game-development terms.",
       "match": "domain",
+      "words": 173,
       "files": [
         {
           "name": "main.txt",

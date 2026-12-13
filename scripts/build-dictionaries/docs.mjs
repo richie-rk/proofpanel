@@ -7,10 +7,9 @@ const fileNote = (f) =>
 
 export function renderReadme(config, manifest, skipped) {
   const rows = manifest.packs.map((pack) => {
-    const words = pack.files.reduce((sum, f) => sum + f.words, 0);
     const licences = [...new Set(pack.files.map((f) => f.licence))].join(', ');
     const sources = [...new Set(pack.files.flatMap((f) => f.sources))].join(', ');
-    return `| ${pack.name} | ${pack.description} | ${n(words)} | ${pack.files.map(fileNote).join('<br>')} | ${sources} | ${licences} |`;
+    return `| ${pack.name} | ${pack.description} | ${n(pack.words)} | ${pack.files.map(fileNote).join('<br>')} | ${sources} | ${licences} |`;
   });
   const missing = skipped.map(({ source, reason }) => `- **${source.name}** (${source.pack}): ${reason}`);
   return `# Proofpanel dictionary packs
