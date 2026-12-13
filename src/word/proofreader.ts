@@ -8,9 +8,11 @@
 import { acceptedOffsetFromText, acceptedTextRanges, type Editor, type HighlightRange, type ParagraphText } from '@docx-editor.dev/core';
 import { watchHighlights, type HighlightWatch } from '@docx-editor.dev/core/editor';
 import { ignoreKey } from '../lib/correct';
+import { accepts, SPELLING } from '../lib/dictionaries';
 import { check } from '../lib/engine';
 import type { Fix, Issue } from '../lib/types';
 import { joinParagraphs, replacement, splitIssues } from '../lib/word';
+import { addPersonal, lexicon, subscribe } from '../lib/wordlists';
 
 export const SET = 'proofpanel';
 
@@ -38,6 +40,7 @@ export class Proofreader {
   private ranges: IssueRange[] = [];
   private watch: HighlightWatch;
   private off: () => void;
+  private offWords: () => void;
   private loadId: string | null = null;
   private running = false;
   private again = false;
@@ -57,6 +60,8 @@ export class Proofreader {
     // fixes, undo. getParagraphs() hands back the same object for an unchanged
     // paragraph, so only new or edited paragraphs go to Harper.
     this.off = editor.on('change', () => this.schedule());
+    // A pack landing or a word added changes what's shown, not what Harper said.
+    this.offWords = subscribe(() => this.publish());
     this.schedule(0);
   }
 
@@ -64,6 +69,7 @@ export class Proofreader {
     this.stopped = true;
     clearTimeout(this.timer);
     this.off();
+    this.offWords();
     this.watch.stop();
   }
 
@@ -147,10 +153,13 @@ export class Proofreader {
   }
 
   private publish(): void {
+    if (this.stopped) return;
+    const words = lexicon();
     const ranges: IssueRange[] = [];
     for (const { paragraph, issues } of this.results.values()) {
       for (const issue of issues) {
         if (this.ignored.has(ignoreKey(paragraph.acceptedText, issue))) continue;
+        if (issue.category === SPELLING && accepts(paragraph.acceptedText.slice(issue.start, issue.end), words)) continue;
         if (skipped(paragraph, issue)) continue;
         // A tracked deletion or hidden text inside the word splits it into
         // parts; one mark from the first part to the last covers the word.
@@ -178,6 +187,10 @@ export class Proofreader {
   ignore(range: IssueRange): void {
     this.ignored.add(ignoreKey(range.paragraph.acceptedText, range.issue));
     this.publish();
+  }
+
+  addToDictionary(range: IssueRange): void {
+    addPersonal([range.paragraph.acceptedText.slice(range.issue.start, range.issue.end)]);
   }
 
   // `at` is where the mark is now: edits earlier in the paragraph move it.

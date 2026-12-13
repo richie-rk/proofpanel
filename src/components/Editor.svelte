@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
   import type { Change, Edit } from '../lib/correct';
+  import { SPELLING } from '../lib/dictionaries';
   import { layout } from '../lib/spans';
   import type { Fix, Issue } from '../lib/types';
 
@@ -14,6 +15,7 @@
     labelledby,
     onfix,
     onignore,
+    onadd,
     onrevert,
     onkeep,
   }: {
@@ -24,6 +26,7 @@
     labelledby: string;
     onfix?: (issue: Issue, fix: Fix) => void;
     onignore?: (issue: Issue) => void;
+    onadd?: (issue: Issue) => void;
     onrevert?: (change: Change) => void;
     onkeep?: (change: Change) => void;
   } = $props();
@@ -214,6 +217,9 @@
                 {text}
               </button>
             {/each}
+            {#if onadd && active.category === SPELLING}
+              <button type="button" class="quiet" onclick={() => act(() => onadd?.(active))}>Add to dictionary</button>
+            {/if}
             <button type="button" class="quiet" onclick={() => act(() => onignore?.(active))}>Ignore</button>
           </div>
         {:else if activeChange}
